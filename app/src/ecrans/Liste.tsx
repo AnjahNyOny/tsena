@@ -4,6 +4,7 @@ import type { Article } from '../liste/operations'
 import { Icone } from '../composants/Icone'
 import { formaterQuantite, type Mesure } from '../inventaire/mesure'
 import { useListe, type Produit, type Stock } from '../liste/useListe'
+import { ProchainesCourses } from '../composants/ProchainesCourses'
 import { Vignette } from '../composants/Vignette'
 import { codeCourt } from '../scan/codes'
 import { useArticles, type Article as ArticleCode } from '../scan/useArticles'
@@ -118,6 +119,8 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
             : `Hors ligne${enAttente > 0 ? ` · ${enAttente} changement${enAttente > 1 ? 's' : ''} en attente` : ''}. Tout sera envoyé au retour du réseau.`}
         </p>
       )}
+
+      <ProchainesCourses householdId={householdId} />
 
       <form className="ajout" onSubmit={soumettre} role="search">
         <Icone nom="plus" taille={18} />

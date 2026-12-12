@@ -465,6 +465,15 @@
     // },
   },
 
+  // Fonctions Edge de Tsena.
+  "functions": {
+    // Appelée chaque heure par pg_cron, sans clé : elle n'envoie que les rappels dus,
+    // une seule fois chacun (voir supabase/functions/rappel-courses/index.ts).
+    "rappel-courses": {
+      "verify_jwt": false,
+    },
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,

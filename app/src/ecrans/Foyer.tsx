@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { RappelFoyer } from '../composants/RappelFoyer'
 import type { Appartenance } from '../foyer/useFoyers'
 import { messageErreur } from '../lib/erreurs'
 import { supabase } from '../lib/supabase'
@@ -74,6 +75,8 @@ export function Foyer({ foyer, userId }: { foyer: Appartenance; userId: string }
           ))}
         </ul>
       </div>
+
+      <RappelFoyer householdId={foyer.householdId} />
 
       {admin && (
         <div className="carte">

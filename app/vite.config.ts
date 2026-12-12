@@ -26,6 +26,8 @@ export default defineConfig({
       // La police est mise en cache avec le reste pour que l'app garde son style hors ligne.
       workbox: {
         globPatterns: ['**/*.{js,wasm,css,html,woff2}'],
+        // Réception et ouverture des notifications (public/notifications-sw.js).
+        importScripts: ['notifications-sw.js'],
         // Images des produits gardées sur le téléphone : visibles au magasin sans réseau.
         runtimeCaching: [
           {

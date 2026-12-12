@@ -87,6 +87,9 @@ Logo : un panier au trait, couleur `#eef0ea` sur un carré `--accent` aux coins 
 | Avis de la famille | `.avis-encadre` | Encadré rayon 14 : « À éviter » sur `--fini-fond` en `--fini`, « On aime » sur `--accent-pale` en `--accent-fonce` ; commentaire entre guillemets en `--texte`, auteur et date en 13 px |
 | Choix d'avis | `.choix-avis` | Deux segments sur fond `--fond`, icônes cœur et cercle barré ; choisi : plein `--accent` (on aime) ou `--fini` (à éviter) |
 | Avis dans la liste | `.ligne-avis` | Sous le nom, 13 px : « Prendre … » en `--accent-fonce`, « éviter … » en `--fini` |
+| Choix du jour des courses | `.carte-courses` + `.jour` | Carte « Prochaines courses ? » : les 7 jours suivants en tuiles de 56 × 64 sur fond `--fond` (jour abrégé 12 px `--texte-doux`, numéro 20 px en 600), qui défilent jusqu'au bord de la carte ; choisi : plein `--accent`, texte blanc ; « Autre date » en lien |
+| Bandeau des courses | `.bandeau-courses` | Fond `--accent-pale`, rayon 14, icône calendrier : « Courses mercredi 16 déc. » en 600, « Rappel mardi à 18 h » en 13 px, lien « Changer » |
+| Titre avec icône | `.titre-icone` | Icône 20 px `--accent` devant le titre de carte (calendrier, cloche) |
 | Message | `.message` | Fond `--accent-pale`, texte `--accent-fonce` |
 | Bandeau hors ligne | `.bandeau-hors-ligne` | Fond `--bas-fond`, texte `--bas` |
 

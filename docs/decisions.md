@@ -2,6 +2,18 @@
 
 Chaque décision avec sa date et sa raison. Les plus récentes en haut.
 
+## 2026-12-12 — Rappel la veille des courses
+
+| Décision | Raison |
+| --- | --- |
+| Date des prochaines courses choisie en haut de la liste, d'un toucher parmi les 7 jours suivants (ou une autre date), commune au foyer | Les courses changent de jour chaque semaine ; n'importe qui peut la saisir pour tout le monde |
+| Rappel la veille à 18 h par défaut (heure du Québec), heure commune réglable dans Foyer | Assez tôt pour vérifier le frigo et le garde-manger le soir même |
+| Une date choisie après le moment du rappel ne déclenche pas de notification | La personne est déjà dans l'app ; un rappel manqué n'est pas envoyé le jour même |
+| Rappel activé téléphone par téléphone dans Foyer ; un téléphone reçoit le rappel d'un seul foyer | L'autorisation des notifications se donne sur chaque téléphone ; sur iPhone, seulement depuis l'app installée sur l'écran d'accueil |
+| La notification compte les articles de la liste et les produits à consommer bientôt, et ouvre « Vérifier » | Le moment clé de l'architecture : vérifier la veille ; c'est aussi la notification de péremption promise |
+| Envoi par une fonction Edge appelée chaque heure par `pg_cron`, sans clé ; la base marque chaque rappel envoyé | Gratuit ; un appel en trop n'envoie rien de plus, donc pas de secret à ranger dans la base |
+| Clé privée des notifications (VAPID) seulement dans les secrets de la fonction Edge ; la clé publique est dans l'app | Comme les autres secrets, jamais dans le dépôt ; en cas de perte, une nouvelle paire oblige chaque téléphone à réactiver le rappel |
+
 ## 2026-12-12 — Images et avis des produits
 
 | Décision | Raison |

@@ -1,5 +1,5 @@
 import type { Session } from '@supabase/supabase-js'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSession } from './auth/useSession'
 import { Bienvenue } from './ecrans/Bienvenue'
 import { Connexion } from './ecrans/Connexion'
@@ -22,6 +22,11 @@ const ONGLETS: { id: Onglet; libelle: string; icone: NomIcone }[] = [
   { id: 'foyer', libelle: 'Foyer', icone: 'foyer' },
 ]
 
+/** Onglet demandé par l'adresse (« /?onglet=verifier », ouvert par la notification de rappel). */
+function ongletDemande(valeur: unknown): Onglet | null {
+  return ONGLETS.find((o) => o.id === valeur)?.id ?? null
+}
+
 function App() {
   const { session, loading } = useSession()
 
@@ -43,7 +48,22 @@ function App() {
 function Espace({ session }: { session: Session }) {
   const userId = session.user.id
   const { actif, choisir, recharger, loading, erreur } = useFoyers(userId)
-  const [onglet, setOnglet] = useState<Onglet>('liste')
+  const [onglet, setOnglet] = useState<Onglet>(
+    () => ongletDemande(new URLSearchParams(location.search).get('onglet')) ?? 'liste',
+  )
+
+  // Notification touchée quand l'app est déjà ouverte : le service worker demande l'onglet.
+  useEffect(() => {
+    if (location.search) history.replaceState(null, '', location.pathname)
+    if (!('serviceWorker' in navigator)) return
+    const surMessage = (e: MessageEvent) => {
+      const demande = e.data?.type === 'ouvrir-onglet' ? ongletDemande(e.data.onglet) : null
+      if (demande) setOnglet(demande)
+    }
+    navigator.serviceWorker.addEventListener('message', surMessage)
+    navigator.serviceWorker.startMessages()
+    return () => navigator.serviceWorker.removeEventListener('message', surMessage)
+  }, [])
 
   if (loading) return <Chargement />
   if (erreur) {

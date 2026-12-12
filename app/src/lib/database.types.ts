@@ -553,6 +553,45 @@ export type Database = {
           },
         ]
       }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          household_id: string
+          id: string
+          p256dh: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          household_id: string
+          id?: string
+          p256dh: string
+          user_id?: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          household_id?: string
+          id?: string
+          p256dh?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shopping_list_items: {
         Row: {
           added_by: string | null
@@ -617,6 +656,45 @@ export type Database = {
           },
         ]
       }
+      shopping_reminders: {
+        Row: {
+          household_id: string
+          next_shopping_date: string | null
+          reminder_hour: number
+          sent_for: string | null
+          time_zone: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          household_id: string
+          next_shopping_date?: string | null
+          reminder_hour?: number
+          sent_for?: string | null
+          time_zone?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          household_id?: string
+          next_shopping_date?: string | null
+          reminder_hour?: number
+          sent_for?: string | null
+          time_zone?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shopping_reminders_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: true
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -627,13 +705,42 @@ export type Database = {
         Returns: string
       }
       create_invitation: { Args: { p_household_id: string }; Returns: string }
+      enregistrer_abonnement: {
+        Args: {
+          p_auth: string
+          p_endpoint: string
+          p_household_id: string
+          p_p256dh: string
+        }
+        Returns: undefined
+      }
       is_household_admin: { Args: { hid: string }; Returns: boolean }
       is_household_member: { Args: { hid: string }; Returns: boolean }
       join_household: {
         Args: { p_code: string; p_display_name: string }
         Returns: string
       }
+      moment_rappel: {
+        Args: { d: string; fuseau: string; heure: number }
+        Returns: string
+      }
+      nombre_telephones_rappel: {
+        Args: { p_household_id: string }
+        Returns: number
+      }
       ping: { Args: Record<PropertyKey, never>; Returns: string }
+      prendre_rappels_dus: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          articles_a_acheter: number
+          auth: string
+          endpoint: string
+          household_id: string
+          p256dh: string
+          produits_a_consommer: number
+          subscription_id: string
+        }[]
+      }
     }
     Enums: {
       format_unit: "g" | "kg" | "ml" | "l" | "each"
