@@ -2,6 +2,24 @@
 
 Chaque décision avec sa date et sa raison. Les plus récentes en haut.
 
+## 2026-12-11 — Stack technique
+
+Contraintes : 3 iPhone et 1 Samsung S23 Ultra ; connaissances en JavaScript/TypeScript, React et Python ; code écrit surtout par Claude ; **aucun frais**.
+
+| Décision | Raison |
+| --- | --- |
+| **PWA** (app web installée sur l'écran d'accueil), pas d'app native | Distribuer une app native sur iPhone hors App Store exige le programme Apple Developer, payant ; une PWA s'installe gratuitement sur iPhone (Safari) comme sur Android (Chrome) |
+| **React + TypeScript + Vite**, avec `vite-plugin-pwa` | Connu de l'utilisateur ; pas besoin de rendu serveur pour une app familiale |
+| **Supabase**, offre gratuite : Postgres, authentification, temps réel, stockage, Edge Functions, `pg_cron` | Couvre tous les besoins de l'étape 1 et 2 sans serveur à gérer ; isolation par foyer avec la sécurité par ligne de Postgres |
+| Mode hors ligne : IndexedDB (Dexie) + file d'actions synchronisée à l'ouverture de l'app | iOS ne permet pas la synchronisation en arrière-plan pour les PWA |
+| Scan des codes-barres avec ZXing (bibliothèque JS) | Safari n'a pas l'API `BarcodeDetector` |
+| Photos compressées sur le téléphone (~300 Ko) avant envoi | 1 Go de stockage gratuit ≈ 3 000 photos, soit plusieurs années de reçus |
+| Notifications par Web Push, envoyées depuis une Edge Function | Fonctionne sur iPhone (iOS 16.4+) seulement si l'app est installée sur l'écran d'accueil : à expliquer à l'installation |
+| Hébergement du front sur Cloudflare Pages, déployé depuis GitHub | Gratuit, sans limite de bande passante |
+| Tâche GitHub Actions hebdomadaire qui interroge la base | Supabase met en pause un projet gratuit inactif pendant une semaine (vacances, par exemple) |
+| Lecture des reçus : **API Gemini, quota gratuit** | Seule option d'IA de vision vraiment gratuite ; l'OCR local (Tesseract) lit mal les reçus thermiques froissés. Accepté par la famille, en sachant que Google peut réutiliser les photos envoyées sur ce quota |
+| **Masquage automatique** des données de paiement sur le téléphone avant l'envoi, au mieux de ce qui est possible | Préférence de la famille, sans être bloquante. Piste : un OCR local léger repère les lignes du type `************8042`, `AUTOR`, `NO.REF` et les noircit. Si le masquage échoue, la photo part quand même. À prototyper à l'étape 2 |
+
 ## 2026-12-11 — Après l'analyse des premiers reçus (Maxi, IGA)
 
 | Décision | Raison |
@@ -36,6 +54,5 @@ Chaque décision avec sa date et sa raison. Les plus récentes en haut.
 
 ## En attente
 
-- Stack technique : piste Supabase + PWA, à confirmer.
-- Service d'IA pour les reçus : à choisir avec le jeu de test.
+- Confirmer la qualité de Gemini sur le jeu de test (critère : reçus qui passent le contrôle des totaux sans correction).
 - Reçus Super C, dépanneur, Dollarama, pharmacie : à fournir lors des prochaines courses.

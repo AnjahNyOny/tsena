@@ -2,7 +2,7 @@
 
 App de gestion de l'épicerie familiale : inventaire, liste de courses partagée en temps réel et budget. Le but : ne plus acheter en double, ne plus rien oublier et tenir un budget.
 
-**État** : conception. Aucune ligne de code de l'app pour l'instant ; la stack n'est pas encore choisie.
+**État** : conception terminée pour l'étape 1. Stack choisie (PWA React + Supabase, tout gratuit) ; pas encore de code de l'app.
 
 ## Organisation du projet
 
@@ -17,7 +17,7 @@ App de gestion de l'épicerie familiale : inventaire, liste de courses partagée
 
 ## Prochaines étapes
 
-1. Ajouter des reçus Super C, dépanneur, Dollarama et pharmacie lors des prochaines courses.
-2. Choisir la stack (piste : Supabase + PWA).
-3. Tester des services d'IA de lecture de reçus sur le jeu de test, dans Colab.
-4. Commencer l'étape 1 (Base) de l'[ordre de développement](docs/architecture.md#ordre-de-développement).
+1. Créer le projet Supabase et le squelette de la PWA.
+2. Écrire le schéma de base de données de l'étape 1 (Base) de l'[ordre de développement](docs/architecture.md#ordre-de-développement).
+3. Ajouter des reçus Super C, dépanneur, Dollarama et pharmacie lors des prochaines courses.
+4. Tester Gemini sur le jeu de test et prototyper le masquage automatique des données de paiement.

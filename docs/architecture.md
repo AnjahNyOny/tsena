@@ -198,9 +198,26 @@ Quatre étapes, du plus utile au plus fragile.
 3. **Confort** : scan des codes-barres (surtout pour les enseignes sans code sur le reçu, comme IGA), formats et prix unitaires, estimation du coût du panier, alertes de péremption.
 4. **Intelligence** : liste automatique selon la consommation, prédiction de la date des courses, comparaison des prix entre magasins, circulaires.
 
+## Stack technique
+
+Tout est gratuit. Les raisons sont dans [decisions.md](decisions.md#2026-12-11--stack-technique).
+
+| Couche | Choix |
+| --- | --- |
+| App | PWA en React + TypeScript + Vite (`vite-plugin-pwa`), installée sur l'écran d'accueil des iPhone (Safari) et du Samsung (Chrome) |
+| Hors ligne | IndexedDB (Dexie) et file d'actions synchronisée à l'ouverture |
+| Scan | ZXing (bibliothèque JS) |
+| Backend | Supabase gratuit : Postgres avec sécurité par ligne (`household_id`), authentification, temps réel, stockage des photos, Edge Functions, `pg_cron` |
+| Lecture des reçus | Masquage des données de paiement sur le téléphone (au mieux), puis Edge Function → API Gemini (quota gratuit) |
+| Notifications | Web Push depuis une Edge Function, rappels planifiés par `pg_cron` |
+| Hébergement | Cloudflare Pages, déployé depuis GitHub ; tâche GitHub Actions hebdomadaire pour éviter la mise en pause de Supabase |
+| Expérimentation | Python dans Google Colab |
+
+Limites gratuites à surveiller : 0,5 Go de base, 1 Go de stockage, mise en pause après une semaine sans activité.
+
 ## Décisions en suspens
 
-- [ ] Choisir la stack. Piste privilégiée : **Supabase** (Postgres, temps réel, authentification, stockage, sécurité par ligne via `household_id`) + **PWA** (scan par bibliothèque JS, notifications push sur iOS une fois l'app installée). À confirmer.
-- [ ] Choisir le service d'IA pour lire les reçus : tester Gemini (inclus dans Google AI Pro) et d'autres sur le jeu de test ; critère = pourcentage de reçus qui passent le contrôle des totaux sans correction.
+- [ ] Prototyper le masquage automatique des données de paiement (étape 2).
+- [ ] Confirmer Gemini sur le jeu de test ; critère = pourcentage de reçus qui passent le contrôle des totaux sans correction.
 - [ ] Compléter les règles de lecture avec des reçus Super C, dépanneur, Dollarama et pharmacie.
 - [ ] Définir la liste de départ des catégories de budget et des produits courants pour la première vérification.
