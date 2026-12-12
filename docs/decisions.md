@@ -2,6 +2,16 @@
 
 Chaque décision avec sa date et sa raison. Les plus récentes en haut.
 
+## 2026-12-12 — Images et avis des produits
+
+| Décision | Raison |
+| --- | --- |
+| Images et avis attachés à l'article précis (code-barres), propres à chaque foyer | On aime ou on évite une marque, pas « Yogourt » en général ; le code-barres relie l'article commun et la fiche du foyer |
+| Image d'Open Food Facts en priorité (cherchée au premier scan, seul le code-barres est envoyé), sinon photo prise par la famille | Pas de saisie quand le produit est connu d'Open Food Facts |
+| Photos réduites à 480 px (≈ 50 Ko) dans un compartiment Supabase privé, lues par liens signés de 30 jours | Une photo prise à la maison peut montrer plus que le produit : seuls les membres du foyer y ont accès ; la limite gratuite (1 Go) suffit pour des milliers de photos |
+| Images gardées dans le cache du téléphone | Visibles au magasin sans réseau |
+| Un avis par personne et par article (« on aime » ou « à éviter » + commentaire), visible de tout le foyer ; dans la liste, le dernier avis de chaque marque compte | Simple à lire au magasin : « Prendre Marque B · éviter Marque A » |
+
 ## 2026-12-12 — Quantités précises
 
 | Décision | Raison |

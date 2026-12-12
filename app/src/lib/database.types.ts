@@ -375,6 +375,87 @@ export type Database = {
           },
         ]
       }
+      item_images: {
+        Row: {
+          gtin: string
+          household_id: string
+          source: Database["public"]["Enums"]["item_image_source"]
+          storage_path: string | null
+          updated_at: string
+          updated_by: string | null
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          gtin: string
+          household_id: string
+          source: Database["public"]["Enums"]["item_image_source"]
+          storage_path?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          url?: string | null
+        }
+        Update: {
+          gtin?: string
+          household_id?: string
+          source?: Database["public"]["Enums"]["item_image_source"]
+          storage_path?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "item_images_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      item_reviews: {
+        Row: {
+          comment: string | null
+          created_at: string
+          gtin: string
+          household_id: string
+          id: string
+          updated_at: string
+          user_id: string
+          verdict: Database["public"]["Enums"]["review_verdict"]
+        }
+        ComputedFields: never
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          gtin: string
+          household_id: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+          verdict: Database["public"]["Enums"]["review_verdict"]
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          gtin?: string
+          household_id?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+          verdict?: Database["public"]["Enums"]["review_verdict"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "item_reviews_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       items: {
         Row: {
           brand: string | null
@@ -556,6 +637,7 @@ export type Database = {
     }
     Enums: {
       format_unit: "g" | "kg" | "ml" | "l" | "each"
+      item_image_source: "open_food_facts" | "photo"
       item_source: "receipt" | "open_food_facts" | "manual"
       list_origin: "manual" | "auto" | "check"
       list_status: "pending" | "bought"
@@ -563,6 +645,7 @@ export type Database = {
       measure_kind: "count" | "container"
       member_role: "admin" | "member"
       reference_unit: "each" | "kg" | "l"
+      review_verdict: "like" | "avoid"
       stock_state: "full" | "low" | "out"
     }
     CompositeTypes: {
@@ -692,6 +775,7 @@ export const Constants = {
   public: {
     Enums: {
       format_unit: ["g", "kg", "ml", "l", "each"],
+      item_image_source: ["open_food_facts", "photo"],
       item_source: ["receipt", "open_food_facts", "manual"],
       list_origin: ["manual", "auto", "check"],
       list_status: ["pending", "bought"],
@@ -699,6 +783,7 @@ export const Constants = {
       measure_kind: ["count", "container"],
       member_role: ["admin", "member"],
       reference_unit: ["each", "kg", "l"],
+      review_verdict: ["like", "avoid"],
       stock_state: ["full", "low", "out"],
     },
   },

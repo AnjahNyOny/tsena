@@ -72,7 +72,7 @@ function Espace({ session }: { session: Session }) {
       <div className="contenu">
         {onglet === 'liste' && <Liste key={actif.householdId} householdId={actif.householdId} userId={userId} />}
         {onglet === 'inventaire' && <Inventaire key={actif.householdId} householdId={actif.householdId} />}
-        {onglet === 'scanner' && <Scanner key={actif.householdId} householdId={actif.householdId} />}
+        {onglet === 'scanner' && <Scanner key={actif.householdId} householdId={actif.householdId} userId={userId} />}
         {onglet === 'verifier' && (
           <Verification key={actif.householdId} householdId={actif.householdId} onVoirListe={() => setOnglet('liste')} />
         )}

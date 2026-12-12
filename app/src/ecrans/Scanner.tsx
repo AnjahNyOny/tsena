@@ -19,6 +19,10 @@ import { codeCourt, normaliserCode } from '../scan/codes'
 import { afficherFormat, UNITES_FORMAT, type UniteFormat } from '../scan/formats'
 import { chercherOpenFoodFacts } from '../scan/openFoodFacts'
 import { useArticles, type Article, type FicheArticle } from '../scan/useArticles'
+import { useAvisImages } from '../scan/useAvisImages'
+import { EncadreAvis, TonAvis } from '../composants/Avis'
+import { Icone } from '../composants/Icone'
+import { Vignette } from '../composants/Vignette'
 
 const PHRASE_ETAT: Record<Etat, string> = {
   full: 'Il y en a à la maison',
@@ -26,9 +30,10 @@ const PHRASE_ETAT: Record<Etat, string> = {
   out: 'Il n’y en a plus',
 }
 
-export function Scanner({ householdId }: { householdId: string }) {
+export function Scanner({ householdId, userId }: { householdId: string; userId: string }) {
   const inv = useInventaire(householdId)
   const articles = useArticles(householdId)
+  const ai = useAvisImages(householdId, userId)
   const [gtin, setGtin] = useState<string | null>(null)
   const [edition, setEdition] = useState(false)
   const [tour, setTour] = useState(0)
@@ -125,8 +130,11 @@ export function Scanner({ householdId }: { householdId: string }) {
 
       {gtin && article && !edition && (
         <Resultat
+          key={gtin}
           gtin={gtin}
           article={article}
+          ai={ai}
+          userId={userId}
           inv={inv}
           aAcheter={aAcheter}
           householdId={householdId}
@@ -150,6 +158,8 @@ export function Scanner({ householdId }: { householdId: string }) {
 type ResultatProps = {
   gtin: string
   article: Article
+  ai: ReturnType<typeof useAvisImages>
+  userId: string
   inv: ReturnType<typeof useInventaire>
   aAcheter: Set<string>
   householdId: string
@@ -158,7 +168,7 @@ type ResultatProps = {
   onModifier: () => void
 }
 
-function Resultat({ gtin, article, inv, aAcheter, householdId, onListeChangee, onMessage, onModifier }: ResultatProps) {
+function Resultat({ gtin, article, ai, userId, inv, aAcheter, householdId, onListeChangee, onMessage, onModifier }: ResultatProps) {
   const produit = inv.produits.find((p) => p.id === article.generic_product_id)
   const element = inv.elements.find((e) => e.generic_product_id === article.generic_product_id)
   const emplacement = element ? inv.emplacements.find((l) => l.id === element.location_id) : undefined
@@ -170,6 +180,22 @@ function Resultat({ gtin, article, inv, aAcheter, householdId, onListeChangee, o
   const dansLaListe = aAcheter.has(article.generic_product_id)
   const mesure = produit ?? MESURE_PAR_DEFAUT
   const [editeur, setEditeur] = useState(false)
+  const [envoiPhoto, setEnvoiPhoto] = useState(false)
+  const { completerDepuisOpenFoodFacts } = ai
+  const avisFamille = ai.avisDe(gtin).filter((a) => a.user_id !== userId)
+
+  // Pas encore d'image pour ce code : on regarde dans Open Food Facts.
+  useEffect(() => {
+    void completerDepuisOpenFoodFacts(gtin)
+  }, [gtin, completerDepuisOpenFoodFacts])
+
+  async function choisirPhoto(fichier: File | undefined) {
+    if (!fichier) return
+    setEnvoiPhoto(true)
+    const erreur = await ai.envoyerPhoto(gtin, fichier)
+    setEnvoiPhoto(false)
+    onMessage(erreur ?? 'Photo enregistrée.')
+  }
 
   async function changerQuantite(quantite: number) {
     if (!element) return
@@ -205,9 +231,34 @@ function Resultat({ gtin, article, inv, aAcheter, householdId, onListeChangee, o
 
   return (
     <div className="carte resultat-scan">
-      <p className="discret petit">Code {codeCourt(gtin)}</p>
-      <h2>{nom}</h2>
-      {detail && <p className="discret">{detail}</p>}
+      <div className="entete-produit">
+        <div className="entete-image">
+          <Vignette url={ai.imageDe(gtin)} grande />
+          <label className="bouton-photo">
+            <Icone nom="photo" taille={16} />
+            {envoiPhoto ? 'Envoi…' : ai.aUneImage(gtin) ? 'Changer' : 'Photo'}
+            <input
+              type="file"
+              accept="image/*"
+              capture="environment"
+              disabled={envoiPhoto}
+              onChange={(e) => {
+                void choisirPhoto(e.target.files?.[0])
+                e.target.value = ''
+              }}
+            />
+          </label>
+        </div>
+        <div className="entete-texte">
+          <p className="discret petit">Code {codeCourt(gtin)}</p>
+          <h2>{nom}</h2>
+          {detail && <p className="discret">{detail}</p>}
+        </div>
+      </div>
+
+      {avisFamille.map((a) => (
+        <EncadreAvis key={a.id} avis={a} auteur={ai.nomDe(a.user_id)} />
+      ))}
 
       {element ? (
         <>
@@ -261,6 +312,9 @@ function Resultat({ gtin, article, inv, aAcheter, householdId, onListeChangee, o
           Ajouter à la liste de courses
         </button>
       )}
+
+      <hr className="separateur" />
+      <TonAvis gtin={gtin} userId={userId} ai={ai} />
 
       <button type="button" className="bouton-lien" onClick={onModifier}>
         Ce n’est pas ça ? Modifier

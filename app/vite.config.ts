@@ -24,7 +24,31 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       // La police est mise en cache avec le reste pour que l'app garde son style hors ligne.
-      workbox: { globPatterns: ['**/*.{js,wasm,css,html,woff2}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,wasm,css,html,woff2}'],
+        // Images des produits gardées sur le téléphone : visibles au magasin sans réseau.
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/images\.openfoodfacts\.org\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'images-open-food-facts',
+              expiration: { maxEntries: 400, maxAgeSeconds: 60 * 24 * 3600 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // Liens signés vers les photos de la famille (le lien change quand la photo change).
+            urlPattern: /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/sign\/photos-produits\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'photos-produits',
+              expiration: { maxEntries: 400, maxAgeSeconds: 30 * 24 * 3600 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
+      },
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'logo.svg'],
       manifest: {
         name: 'Tsena — épicerie familiale',

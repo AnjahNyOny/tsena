@@ -82,6 +82,11 @@ Logo : un panier au trait, couleur `#eef0ea` sur un carré `--accent` aux coins 
 | Fractions | `.fractions` | Segments sur fond `--fond`, 4 par ligne (quarts) ou 5 (dixièmes) ; le choix est plein `--accent` ; 5/10 s'écrit ½ |
 | Étiquette | `.etat`, `.etiquette` | Pilule de 12 px : « bas » ambre, « fini » rouge, « auto » gris |
 | Barre d'onglets | `.barre-onglets` | Pilule blanche flottante de 64 px, à 12 px des bords et au-dessus de la zone sûre de l'iPhone ; onglet actif sur fond `--accent-pale` |
+| Aperçu de produit | `.vignette` (composant `Vignette`) | Image en 44 px (liste) ou 96 px (scanner), rayon 10 ou 14, fond blanc et trait fin ; sans image, icône « image » sur fond `--fond` ; estompée dans le panier |
+| Bouton photo | `.bouton-photo` | Pilule `--accent-pale` sous l'aperçu, icône appareil photo, « Photo » ou « Changer » |
+| Avis de la famille | `.avis-encadre` | Encadré rayon 14 : « À éviter » sur `--fini-fond` en `--fini`, « On aime » sur `--accent-pale` en `--accent-fonce` ; commentaire entre guillemets en `--texte`, auteur et date en 13 px |
+| Choix d'avis | `.choix-avis` | Deux segments sur fond `--fond`, icônes cœur et cercle barré ; choisi : plein `--accent` (on aime) ou `--fini` (à éviter) |
+| Avis dans la liste | `.ligne-avis` | Sous le nom, 13 px : « Prendre … » en `--accent-fonce`, « éviter … » en `--fini` |
 | Message | `.message` | Fond `--accent-pale`, texte `--accent-fonce` |
 | Bandeau hors ligne | `.bandeau-hors-ligne` | Fond `--bas-fond`, texte `--bas` |
 

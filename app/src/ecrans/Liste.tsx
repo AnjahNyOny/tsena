@@ -4,6 +4,17 @@ import type { Article } from '../liste/operations'
 import { Icone } from '../composants/Icone'
 import { formaterQuantite, type Mesure } from '../inventaire/mesure'
 import { useListe, type Produit, type Stock } from '../liste/useListe'
+import { Vignette } from '../composants/Vignette'
+import { codeCourt } from '../scan/codes'
+import { useArticles, type Article as ArticleCode } from '../scan/useArticles'
+import { useAvisImages } from '../scan/useAvisImages'
+
+type Apercu = { image: string | null; aimes: string[]; evites: string[] }
+
+/** Nom court d'une marque ou d'un article précis : « Marque B », sinon son nom, sinon son code. */
+function libelleArticle(a: ArticleCode) {
+  return a.brand ?? a.name ?? `code ${codeCourt(a.gtin)}`
+}
 
 const ETATS: Record<Stock['stock_state'], string> = { full: 'plein', low: 'bas', out: 'fini' }
 
@@ -16,6 +27,29 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
   const { articles, produits, categories, stocks, enLigne, enAttente, message, ajouter, basculer, supprimer, terminerLesCourses } =
     useListe(householdId, userId)
   const [saisie, setSaisie] = useState('')
+  const { articles: articlesCodes } = useArticles(householdId)
+  const { avisDe, imageDe } = useAvisImages(householdId, userId)
+
+  // Par produit : l'image à montrer et les marques aimées ou à éviter (dernier avis de la famille).
+  const apercus = useMemo(() => {
+    const parCode = new Map<string, ArticleCode>()
+    for (const a of articlesCodes) {
+      // La fiche du foyer passe avant la fiche commune pour un même code.
+      if (!parCode.has(a.gtin) || a.household_id === householdId) parCode.set(a.gtin, a)
+    }
+    const resultat = new Map<string, Apercu>()
+    for (const a of parCode.values()) {
+      const apercu = resultat.get(a.generic_product_id) ?? { image: null, aimes: [], evites: [] }
+      const verdict = avisDe(a.gtin)[0]?.verdict
+      const libelle = libelleArticle(a)
+      if (verdict === 'like' && !apercu.aimes.includes(libelle)) apercu.aimes.push(libelle)
+      if (verdict === 'avoid' && !apercu.evites.includes(libelle)) apercu.evites.push(libelle)
+      const image = imageDe(a.gtin)
+      if (image && (!apercu.image || verdict === 'like')) apercu.image = image
+      resultat.set(a.generic_product_id, apercu)
+    }
+    return resultat
+  }, [articlesCodes, householdId, avisDe, imageDe])
 
   const produitsParId = useMemo(() => new Map(produits.map((p) => [p.id, p])), [produits])
   const stockParProduit = useMemo(() => new Map(stocks.map((s) => [s.generic_product_id, s])), [stocks])
@@ -139,11 +173,23 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
           <ul className="articles">
             {g.articles.map((a) => {
               const stock = a.generic_product_id ? stockParProduit.get(a.generic_product_id) : undefined
+              const apercu = a.generic_product_id ? apercus.get(a.generic_product_id) : undefined
               return (
                 <li key={a.id}>
                   <button type="button" className="case" onClick={() => basculer(a)} aria-pressed={false}>
                     <span className="coche" aria-hidden="true" />
-                    <span className="nom">{nomArticle(a)}</span>
+                    <Vignette url={apercu?.image ?? null} />
+                    <span className="nom-bloc">
+                      <span className="nom">{nomArticle(a)}</span>
+                      {apercu && (apercu.aimes.length > 0 || apercu.evites.length > 0) && (
+                        <span className="ligne-avis">
+                          {apercu.aimes.length > 0 && <span className="avis-aime">Prendre {apercu.aimes.join(', ')}</span>}
+                          {apercu.evites.length > 0 && (
+                            <span className="avis-evite">éviter {apercu.evites.join(', ')}</span>
+                          )}
+                        </span>
+                      )}
+                    </span>
                     {stock && stock.stock_state !== 'full' && (
                       <span className={`etat etat-${stock.stock_state}`}>
                         {stock.quantity !== null && stock.quantity > 0
@@ -171,6 +217,7 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
               <li key={a.id}>
                 <button type="button" className="case cochee" onClick={() => basculer(a)} aria-pressed={true}>
                   <span className="coche" aria-hidden="true" />
+                  <Vignette url={(a.generic_product_id && apercus.get(a.generic_product_id)?.image) || null} estompee />
                   <span className="nom">{nomArticle(a)}</span>
                 </button>
               </li>
