@@ -191,7 +191,7 @@ En production, la prédiction reste un calcul simple qui tourne sur le serveur d
 
 ## Ordre de développement
 
-Quatre étapes, du plus utile au plus fragile.
+Quatre étapes, du plus utile au plus fragile. L'avancement est suivi dans [feuille-de-route.md](feuille-de-route.md).
 
 1. **Base** : comptes et foyers (`household_id` partout), catalogue (produits génériques, emplacements, catégories), inventaire par états, mode Vérification avec première vérification guidée, liste de courses en temps réel, mode magasin hors ligne, saisie manuelle.
 2. **Argent** : lecture des reçus (plusieurs photos, règles par enseigne, contrôle des totaux), association automatique par UPC et PLU, sinon choix d'un produit générique dans une liste ; détection des magasins, achat rapide sans reçu, dépenses par catégorie, historique des prix, proposition de budget.
@@ -210,7 +210,7 @@ Tout est gratuit. Les raisons sont dans [decisions.md](decisions.md#2026-12-11--
 | Backend | Supabase gratuit : Postgres avec sécurité par ligne (`household_id`), authentification, temps réel, stockage des photos, Edge Functions, `pg_cron` |
 | Lecture des reçus | Masquage des données de paiement sur le téléphone (au mieux), puis Edge Function → API Gemini (quota gratuit) |
 | Notifications | Web Push depuis une Edge Function, rappels planifiés par `pg_cron` |
-| Hébergement | Cloudflare Workers (fichiers statiques), déployé depuis GitHub ; tâche GitHub Actions hebdomadaire pour éviter la mise en pause de Supabase |
+| Hébergement | Cloudflare Workers (fichiers statiques), déployé depuis GitHub ; tâche GitHub Actions deux fois par semaine pour éviter la mise en pause de Supabase |
 | Expérimentation | Python dans Google Colab |
 
 Limites gratuites à surveiller : 0,5 Go de base, 1 Go de stockage, mise en pause après une semaine sans activité.
@@ -220,4 +220,4 @@ Limites gratuites à surveiller : 0,5 Go de base, 1 Go de stockage, mise en paus
 - [ ] Prototyper le masquage automatique des données de paiement (étape 2).
 - [ ] Confirmer Gemini sur le jeu de test ; critère = pourcentage de reçus qui passent le contrôle des totaux sans correction.
 - [ ] Compléter les règles de lecture avec des reçus Super C, dépanneur, Dollarama et pharmacie.
-- [ ] Définir la liste de départ des catégories de budget et des produits courants pour la première vérification.
+- [x] Définir la liste de départ des catégories de budget et des produits courants pour la première vérification.

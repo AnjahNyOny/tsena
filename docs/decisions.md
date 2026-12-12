@@ -2,6 +2,19 @@
 
 Chaque décision avec sa date et sa raison. Les plus récentes en haut.
 
+## 2026-12-11 — Feuille de route et scanner
+
+| Décision | Raison |
+| --- | --- |
+| Un seul fichier d'avancement, `docs/feuille-de-route.md` ; le README y renvoie | Les listes « prochaines étapes » dispersées devenaient fausses |
+| Étape 3 avancée avant l'étape 2 (scan, formats, alertes de péremption) | Demande de la famille ; le scan ne dépend pas des reçus, et la table des articles servira aussi à l'étape 2 |
+| Prix unitaires et estimation du panier attendent l'étape 2 | Ils demandent des prix, qui viennent des reçus |
+| Codes-barres enregistrés sous forme normalisée à 14 chiffres (GTIN-14, UPC-E développé, chiffre de contrôle recalculé pour les codes Maxi) | Un même produit se lit en UPC-A, EAN-13 ou UPC-E selon le lecteur ; le reçu Maxi omet le chiffre de contrôle |
+| Articles communs (ajoutés par migration, à partir des reçus) + articles propres au foyer, prioritaires | Même principe que les produits génériques ; une erreur du catalogue commun se corrige dans le foyer |
+| Lecture des codes avec `barcode-detector` (ZXing-C++ en WebAssembly), fichier servi par l'app | Safari n'a pas l'API `BarcodeDetector` ; ne pas charger de code depuis un CDN |
+| Code inconnu : recherche dans Open Food Facts (seul le code-barres est envoyé), puis choix du produit générique | Base ouverte et gratuite ; le choix fait une fois vaut pour toute la famille |
+| Alertes de péremption d'abord dans l'app | Les notifications sur le téléphone arriveront avec le rappel de l'étape 1 |
+
 ## 2026-12-11 — Liste de courses
 
 | Décision | Raison |

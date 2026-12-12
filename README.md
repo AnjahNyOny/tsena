@@ -2,12 +2,13 @@
 
 App de gestion de l'épicerie familiale : inventaire, liste de courses partagée en temps réel et budget. Le but : ne plus acheter en double, ne plus rien oublier et tenir un budget.
 
-**État** : conception terminée pour l'étape 1. Stack choisie (PWA React + Supabase, tout gratuit) ; pas encore de code de l'app.
+**État** : l'étape 1 est utilisée par la famille (il reste la notification de rappel). L'avancement détaillé est dans [`docs/feuille-de-route.md`](docs/feuille-de-route.md).
 
 ## Organisation du projet
 
 | Chemin | Contenu |
 | --- | --- |
+| [`docs/feuille-de-route.md`](docs/feuille-de-route.md) | Avancement : ce qui est fait, en cours, à faire |
 | [`docs/architecture.md`](docs/architecture.md) | Architecture de référence (version 2) : besoins, fonctionnement, modules, modèle de données, ordre de développement |
 | [`docs/analyse-recus.md`](docs/analyse-recus.md) | Ce que les vrais reçus apprennent : codes, rabais, taxes, règles de lecture par enseigne |
 | [`docs/decisions.md`](docs/decisions.md) | Journal des décisions, avec leurs raisons |
@@ -60,7 +61,4 @@ npx supabase db push         # applique les nouvelles migrations au projet Supab
 
 ## Prochaines étapes
 
-1. Mettre l'app en ligne sur Cloudflare Workers et l'installer sur les téléphones.
-2. Notification de rappel la veille des courses.
-3. Ajouter des reçus Super C, dépanneur, Dollarama et pharmacie lors des prochaines courses.
-4. Tester Gemini sur le jeu de test et prototyper le masquage automatique des données de paiement.
+Voir [`docs/feuille-de-route.md`](docs/feuille-de-route.md).
