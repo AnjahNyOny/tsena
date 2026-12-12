@@ -40,42 +40,66 @@ export type Database = {
         Row: {
           category_id: string
           created_at: string
+          default_min_quantity: number | null
+          fraction_denominator: number | null
           household_id: string | null
           id: string
           is_price_regulated: boolean
+          measure_kind: Database["public"]["Enums"]["measure_kind"]
           name: string
+          pack_label: string | null
+          pack_size: number | null
           reference_unit: Database["public"]["Enums"]["reference_unit"]
           suggested_location:
             | Database["public"]["Enums"]["location_kind"]
             | null
+          unit_plural: string | null
+          unit_singular: string | null
           updated_at: string
+          usual_purchase: number | null
         }
         ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
+          default_min_quantity?: number | null
+          fraction_denominator?: number | null
           household_id?: string | null
           id?: string
           is_price_regulated?: boolean
+          measure_kind?: Database["public"]["Enums"]["measure_kind"]
           name: string
+          pack_label?: string | null
+          pack_size?: number | null
           reference_unit?: Database["public"]["Enums"]["reference_unit"]
           suggested_location?:
             | Database["public"]["Enums"]["location_kind"]
             | null
+          unit_plural?: string | null
+          unit_singular?: string | null
           updated_at?: string
+          usual_purchase?: number | null
         }
         Update: {
           category_id?: string
           created_at?: string
+          default_min_quantity?: number | null
+          fraction_denominator?: number | null
           household_id?: string | null
           id?: string
           is_price_regulated?: boolean
+          measure_kind?: Database["public"]["Enums"]["measure_kind"]
           name?: string
+          pack_label?: string | null
+          pack_size?: number | null
           reference_unit?: Database["public"]["Enums"]["reference_unit"]
           suggested_location?:
             | Database["public"]["Enums"]["location_kind"]
             | null
+          unit_plural?: string | null
+          unit_singular?: string | null
           updated_at?: string
+          usual_purchase?: number | null
         }
         Relationships: [
           {
@@ -196,7 +220,9 @@ export type Database = {
           check_id: string
           household_id: string
           inventory_item_id: string
+          new_quantity: number | null
           new_state: Database["public"]["Enums"]["stock_state"]
+          previous_quantity: number | null
           previous_state: Database["public"]["Enums"]["stock_state"]
           recorded_at: string
         }
@@ -205,7 +231,9 @@ export type Database = {
           check_id: string
           household_id: string
           inventory_item_id: string
+          new_quantity?: number | null
           new_state: Database["public"]["Enums"]["stock_state"]
+          previous_quantity?: number | null
           previous_state: Database["public"]["Enums"]["stock_state"]
           recorded_at?: string
         }
@@ -213,7 +241,9 @@ export type Database = {
           check_id?: string
           household_id?: string
           inventory_item_id?: string
+          new_quantity?: number | null
           new_state?: Database["public"]["Enums"]["stock_state"]
+          previous_quantity?: number | null
           previous_state?: Database["public"]["Enums"]["stock_state"]
           recorded_at?: string
         }
@@ -530,6 +560,7 @@ export type Database = {
       list_origin: "manual" | "auto" | "check"
       list_status: "pending" | "bought"
       location_kind: "fridge" | "freezer" | "pantry" | "storage" | "other"
+      measure_kind: "count" | "container"
       member_role: "admin" | "member"
       reference_unit: "each" | "kg" | "l"
       stock_state: "full" | "low" | "out"
@@ -665,6 +696,7 @@ export const Constants = {
       list_origin: ["manual", "auto", "check"],
       list_status: ["pending", "bought"],
       location_kind: ["fridge", "freezer", "pantry", "storage", "other"],
+      measure_kind: ["count", "container"],
       member_role: ["admin", "member"],
       reference_unit: ["each", "kg", "l"],
       stock_state: ["full", "low", "out"],

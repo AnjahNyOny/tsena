@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
-import { Compteur, EtatBoutons } from '../composants/EtatBoutons'
+import { ChoixMesure } from '../composants/ChoixMesure'
+import { EditeurQuantite, Quantite } from '../composants/Quantite'
+import {
+  CHOIX_MESURE_INITIAL,
+  formaterQuantite,
+  MESURE_PAR_DEFAUT,
+  versMesure,
+  type ChoixMesureValeur,
+} from '../inventaire/mesure'
 import { alertePeremption } from '../inventaire/peremption'
 import { useInventaire, type Etat, type ProduitCatalogue } from '../inventaire/useInventaire'
 import { messageErreur } from '../lib/erreurs'
@@ -160,11 +168,13 @@ function Resultat({ gtin, article, inv, aAcheter, householdId, onListeChangee, o
     .join(' · ')
   const alerte = element ? alertePeremption(element.expires_on) : null
   const dansLaListe = aAcheter.has(article.generic_product_id)
+  const mesure = produit ?? MESURE_PAR_DEFAUT
+  const [editeur, setEditeur] = useState(false)
 
-  async function changerEtat(etat: Etat) {
+  async function changerQuantite(quantite: number) {
     if (!element) return
-    await inv.changerEtat(element, etat)
-    // La base ajoute elle-même à la liste un produit « bas » ou « fini ».
+    await inv.changerQuantite(element, quantite)
+    // La base ajoute elle-même à la liste un produit passé sous son seuil.
     setTimeout(() => void onListeChangee(), 600)
   }
 
@@ -182,7 +192,14 @@ function Resultat({ gtin, article, inv, aAcheter, householdId, onListeChangee, o
 
   async function ajouterALInventaire() {
     if (!produit) return
-    const ok = await inv.ajouter([{ produitId: produit.id, emplacementId: inv.emplacementSuggere(produit)?.id ?? null }])
+    // Un produit scanné est en main : on part d'un achat habituel (1 bouteille, 1 paquet de 12…).
+    const ok = await inv.ajouter([
+      {
+        produitId: produit.id,
+        emplacementId: inv.emplacementSuggere(produit)?.id ?? null,
+        quantite: produit.usual_purchase ?? 1,
+      },
+    ])
     if (ok) onMessage(`« ${nom} » est dans l’inventaire.`)
   }
 
@@ -197,13 +214,27 @@ function Resultat({ gtin, article, inv, aAcheter, householdId, onListeChangee, o
           <p className={`statut-stock statut-${element.stock_state}`}>
             {PHRASE_ETAT[element.stock_state]}
             {emplacement && <> · {emplacement.name}</>}
-            {element.track_quantity && element.quantity !== null && <> · {element.quantity} en stock</>}
+            {element.quantity !== null && <> · {formaterQuantite(element.quantity, mesure)}</>}
           </p>
           {alerte && <p className="etat etat-out alerte-ligne">{alerte}</p>}
-          {element.track_quantity ? (
-            <Compteur quantite={element.quantity ?? 0} onChange={(q) => inv.changerQuantite(element, q)} nom={nom} />
-          ) : (
-            <EtatBoutons etat={element.stock_state} onChange={changerEtat} nom={nom} />
+          <div className="ligne-mesure">
+            <span>{element.quantity === null ? 'Pas encore mesuré' : 'Il en reste'}</span>
+            <Quantite
+              quantite={element.quantity}
+              mesure={mesure}
+              nom={nom}
+              onChange={changerQuantite}
+              onOuvrir={() => setEditeur(true)}
+            />
+          </div>
+          {editeur && (
+            <EditeurQuantite
+              quantite={element.quantity}
+              mesure={mesure}
+              seuil={element.min_quantity}
+              onChange={changerQuantite}
+              onSeuil={(seuil) => inv.modifier(element, { min_quantity: seuil })}
+            />
           )}
           <label className="champ">
             Date de péremption (facultatif)
@@ -218,7 +249,7 @@ function Resultat({ gtin, article, inv, aAcheter, householdId, onListeChangee, o
         <>
           <p className="statut-stock statut-absent">Pas dans l’inventaire</p>
           <button type="button" className="bouton-secondaire" onClick={ajouterALInventaire}>
-            Ajouter à l’inventaire (plein)
+            Ajouter à l’inventaire
           </button>
         </>
       )}
@@ -260,7 +291,11 @@ function FormulaireArticle({ gtin, article, inv, householdId, onEnregistrer, onA
   const [recherchePublique, setRecherchePublique] = useState<'en-cours' | 'trouve' | 'absent' | null>(
     article ? null : 'en-cours',
   )
-  const [creation, setCreation] = useState<{ categorieId: string; emplacementId: string } | null>(null)
+  const [creation, setCreation] = useState<{
+    categorieId: string
+    emplacementId: string
+    mesure: ChoixMesureValeur
+  } | null>(null)
   const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
 
@@ -328,6 +363,7 @@ function FormulaireArticle({ gtin, article, inv, householdId, onEnregistrer, onA
         name: recherche.trim(),
         category_id: creation.categorieId,
         suggested_location: emplacement?.kind ?? null,
+        ...versMesure(creation.mesure),
       })
       .select('id')
       .single()
@@ -420,6 +456,7 @@ function FormulaireArticle({ gtin, article, inv, householdId, onEnregistrer, onA
                           categorieId:
                             inv.categories.find((c) => c.slug === 'alimentation')?.id ?? inv.categories[0]?.id ?? '',
                           emplacementId: inv.emplacements[0]?.id ?? '',
+                          mesure: CHOIX_MESURE_INITIAL,
                         })
                       }
                     >
@@ -457,6 +494,7 @@ function FormulaireArticle({ gtin, article, inv, householdId, onEnregistrer, onA
                     ))}
                   </select>
                 </label>
+                <ChoixMesure valeur={creation.mesure} onChange={(m) => setCreation({ ...creation, mesure: m })} />
                 <button type="button" className="bouton-secondaire" onClick={creerProduit}>
                   Créer le produit
                 </button>

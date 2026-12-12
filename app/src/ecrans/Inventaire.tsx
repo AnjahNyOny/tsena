@@ -1,6 +1,15 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { Compteur, EtatBoutons } from '../composants/EtatBoutons'
+import { ChoixMesure } from '../composants/ChoixMesure'
 import { Icone } from '../composants/Icone'
+import { EditeurQuantite, Quantite } from '../composants/Quantite'
+import {
+  CHOIX_MESURE_INITIAL,
+  MESURE_PAR_DEFAUT,
+  sousTitre,
+  versMesure,
+  type ChoixMesureValeur,
+  type Mesure,
+} from '../inventaire/mesure'
 import {
   useInventaire,
   type Element,
@@ -17,7 +26,12 @@ export function Inventaire({ householdId }: { householdId: string }) {
   const clePasse = `tsena.premier-inventaire-passe.${householdId}`
   const [passe, setPasse] = useState(() => localStorage.getItem(clePasse) === '1')
   const [saisie, setSaisie] = useState('')
-  const [creation, setCreation] = useState<{ nom: string; categorieId: string; emplacementId: string } | null>(null)
+  const [creation, setCreation] = useState<{
+    nom: string
+    categorieId: string
+    emplacementId: string
+    mesure: ChoixMesureValeur
+  } | null>(null)
   const [ouvert, setOuvert] = useState<string | null>(null)
 
   const produitsParId = useMemo(() => new Map(produits.map((p) => [p.id, p])), [produits])
@@ -83,6 +97,7 @@ export function Inventaire({ householdId }: { householdId: string }) {
       nom: saisie.trim(),
       categorieId: categories.find((c) => c.slug === 'alimentation')?.id ?? categories[0]?.id ?? '',
       emplacementId: emplacements[0]?.id ?? '',
+      mesure: CHOIX_MESURE_INITIAL,
     })
   }
 
@@ -90,7 +105,7 @@ export function Inventaire({ householdId }: { householdId: string }) {
     event.preventDefault()
     if (!creation) return
     const emplacement = emplacements.find((l) => l.id === creation.emplacementId) ?? null
-    const ok = await inv.creerEtAjouter(creation.nom, creation.categorieId, emplacement)
+    const ok = await inv.creerEtAjouter(creation.nom, creation.categorieId, emplacement, versMesure(creation.mesure))
     if (ok) {
       setCreation(null)
       setSaisie('')
@@ -135,6 +150,7 @@ export function Inventaire({ householdId }: { householdId: string }) {
               ))}
             </select>
           </label>
+          <ChoixMesure valeur={creation.mesure} onChange={(m) => setCreation({ ...creation, mesure: m })} />
           <button type="submit" className="bouton-principal">
             Créer et ajouter
           </button>
@@ -226,6 +242,7 @@ export function Inventaire({ householdId }: { householdId: string }) {
                 key={e.id}
                 element={e}
                 nom={nom(e)}
+                mesure={produitsParId.get(e.generic_product_id) ?? MESURE_PAR_DEFAUT}
                 emplacements={emplacements}
                 ouvert={ouvert === e.id}
                 onOuvrir={() => setOuvert(ouvert === e.id ? null : e.id)}
@@ -242,31 +259,51 @@ export function Inventaire({ householdId }: { householdId: string }) {
 type LigneProps = {
   element: Element
   nom: string
+  mesure: Mesure
   emplacements: Emplacement[]
   ouvert: boolean
   onOuvrir: () => void
   inv: ReturnType<typeof useInventaire>
 }
 
-function LigneInventaire({ element: e, nom, emplacements, ouvert, onOuvrir, inv }: LigneProps) {
+function LigneInventaire({ element: e, nom, mesure, emplacements, ouvert, onOuvrir, inv }: LigneProps) {
   const alerte = alertePeremption(e.expires_on)
+  const sous = sousTitre(e.quantity, mesure)
 
   return (
     <li className="ligne-inventaire" id={`inv-${e.id}`}>
       <div className="ligne-haut">
         <button type="button" className="ligne-nom" onClick={onOuvrir} aria-expanded={ouvert}>
-          <span className="nom">{nom}</span>
-          {alerte && <span className="etat etat-out">{alerte}</span>}
+          <span className="ligne-titre">
+            <span className="nom">{nom}</span>
+            {e.stock_state !== 'full' && (
+              <span className={`etat etat-${e.stock_state}`}>{e.stock_state === 'low' ? 'bas' : 'fini'}</span>
+            )}
+            {alerte && <span className="etat etat-out">{alerte}</span>}
+          </span>
+          {sous && <span className="sous-titre">{sous}</span>}
         </button>
-        {e.track_quantity ? (
-          <Compteur quantite={e.quantity ?? 0} onChange={(q) => inv.changerQuantite(e, q)} nom={nom} />
-        ) : (
-          <EtatBoutons etat={e.stock_state} onChange={(etat) => inv.changerEtat(e, etat)} nom={nom} />
-        )}
+        <Quantite
+          quantite={e.quantity}
+          mesure={mesure}
+          nom={nom}
+          onChange={(q) => inv.changerQuantite(e, q)}
+          onOuvrir={() => {
+            if (!ouvert) onOuvrir()
+          }}
+        />
       </div>
 
       {ouvert && (
         <div className="details">
+          <EditeurQuantite
+            quantite={e.quantity}
+            mesure={mesure}
+            seuil={e.min_quantity}
+            onChange={(q) => inv.changerQuantite(e, q)}
+            onSeuil={(seuil) => inv.modifier(e, { min_quantity: seuil })}
+          />
+
           <label>
             Emplacement
             <select value={e.location_id ?? ''} onChange={(ev) => inv.modifier(e, { location_id: ev.target.value || null })}>
@@ -278,34 +315,6 @@ function LigneInventaire({ element: e, nom, emplacements, ouvert, onOuvrir, inv 
               ))}
             </select>
           </label>
-
-          <label className="case-option">
-            <input
-              type="checkbox"
-              checked={e.track_quantity}
-              onChange={(ev) =>
-                inv.modifier(e, {
-                  track_quantity: ev.target.checked,
-                  quantity: ev.target.checked ? (e.quantity ?? 1) : e.quantity,
-                })
-              }
-            />
-            Suivre la quantité (œufs, conserves…)
-          </label>
-
-          {e.track_quantity && (
-            <label>
-              Ajouter à la liste quand il en reste
-              <input
-                type="number"
-                inputMode="numeric"
-                min={0}
-                placeholder="ex. 2"
-                defaultValue={e.min_quantity ?? ''}
-                onBlur={(ev) => inv.modifier(e, { min_quantity: ev.target.value === '' ? null : Number(ev.target.value) })}
-              />
-            </label>
-          )}
 
           <label>
             Date de péremption (facultatif)

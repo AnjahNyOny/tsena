@@ -2,9 +2,15 @@ import { useCallback, useMemo, useState, type FormEvent } from 'react'
 import { correspondanceExacte, rechercherProduits } from '../lib/recherche'
 import type { Article } from '../liste/operations'
 import { Icone } from '../composants/Icone'
+import { formaterQuantite, type Mesure } from '../inventaire/mesure'
 import { useListe, type Produit, type Stock } from '../liste/useListe'
 
 const ETATS: Record<Stock['stock_state'], string> = { full: 'plein', low: 'bas', out: 'fini' }
+
+/** Ce qui reste à la maison : « 2 ½ sachets » si la quantité est connue, sinon l'état (plein, bas, fini). */
+function reste(stock: Stock, mesure: Mesure | undefined) {
+  return stock.quantity !== null && mesure ? formaterQuantite(stock.quantity, mesure) : ETATS[stock.stock_state]
+}
 
 export function Liste({ householdId, userId }: { householdId: string; userId: string }) {
   const { articles, produits, categories, stocks, enLigne, enAttente, message, ajouter, basculer, supprimer, terminerLesCourses } =
@@ -43,7 +49,7 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
     if (enListe.has(p.id)) return 'déjà dans la liste'
     const stock = stockParProduit.get(p.id)
     if (!stock) return null
-    return `à la maison : ${ETATS[stock.stock_state]}${stock.location ? ` · ${stock.location}` : ''}`
+    return `à la maison : ${reste(stock, p)}${stock.location ? ` · ${stock.location}` : ''}`
   }
 
   // ------------------------------------------------------------ Groupes
@@ -139,7 +145,11 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
                     <span className="coche" aria-hidden="true" />
                     <span className="nom">{nomArticle(a)}</span>
                     {stock && stock.stock_state !== 'full' && (
-                      <span className={`etat etat-${stock.stock_state}`}>{ETATS[stock.stock_state]}</span>
+                      <span className={`etat etat-${stock.stock_state}`}>
+                        {stock.quantity !== null && stock.quantity > 0
+                          ? `reste ${reste(stock, produitsParId.get(a.generic_product_id!))}`
+                          : ETATS[stock.stock_state]}
+                      </span>
                     )}
                     {a.origin === 'auto' && <span className="etiquette">auto</span>}
                   </button>

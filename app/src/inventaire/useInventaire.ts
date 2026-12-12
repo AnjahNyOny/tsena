@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { messageErreur } from '../lib/erreurs'
 import { ecrire, lire } from '../lib/stockage'
 import { supabase, type Tables } from '../lib/supabase'
+import { COLONNES_MESURE, type Mesure, type NouvelleMesure } from './mesure'
 
 export type Element = Tables<'inventory_items'>
 export type Etat = Element['stock_state']
@@ -9,16 +10,20 @@ export type Emplacement = Pick<Tables<'locations'>, 'id' | 'name' | 'kind' | 'so
 export type ProduitCatalogue = Pick<
   Tables<'generic_products'>,
   'id' | 'name' | 'category_id' | 'household_id' | 'suggested_location' | 'reference_unit'
->
+> &
+  Mesure
 export type Categorie = Pick<Tables<'categories'>, 'id' | 'name' | 'slug' | 'sort_order'>
 
 export type Modification = Partial<
-  Pick<Element, 'location_id' | 'stock_state' | 'track_quantity' | 'quantity' | 'min_quantity' | 'expires_on'>
+  Pick<Element, 'location_id' | 'stock_state' | 'quantity' | 'min_quantity' | 'expires_on'>
 >
 
-/** Même règle que la base : quand on suit la quantité, l'état se déduit de la quantité et du seuil. */
-export function etatDeduit(element: Pick<Element, 'track_quantity' | 'quantity' | 'min_quantity' | 'stock_state'>): Etat {
-  if (!element.track_quantity || element.quantity === null) return element.stock_state
+/**
+ * Même règle que la base : dès qu'une quantité est connue, l'état se déduit de la quantité et du seuil.
+ * Sans quantité (produit pas encore mesuré), l'état saisi à la main reste valable.
+ */
+export function etatDeduit(element: Pick<Element, 'quantity' | 'min_quantity' | 'stock_state'>): Etat {
+  if (element.quantity === null) return element.stock_state
   if (element.quantity === 0) return 'out'
   if (element.min_quantity !== null && element.quantity <= element.min_quantity) return 'low'
   return 'full'
@@ -50,7 +55,7 @@ export function useInventaire(householdId: string) {
       supabase.from('locations').select('id, name, kind, sort_order').eq('household_id', householdId).order('sort_order'),
       supabase
         .from('generic_products')
-        .select('id, name, category_id, household_id, suggested_location, reference_unit')
+        .select(`id, name, category_id, household_id, suggested_location, reference_unit, ${COLONNES_MESURE}`)
         .order('name'),
       supabase.from('categories').select('id, name, slug, sort_order').order('sort_order'),
     ])
@@ -130,9 +135,12 @@ export function useInventaire(householdId: string) {
     [modifier],
   )
 
-  /** Ajoute des produits du catalogue à l'inventaire (état « plein »), chacun à son emplacement. */
+  /**
+   * Ajoute des produits du catalogue à l'inventaire, chacun à son emplacement.
+   * Sans quantité, le produit est « plein » et reste à mesurer ; la base pose le seuil du catalogue.
+   */
   const ajouter = useCallback(
-    async (entrees: { produitId: string; emplacementId: string | null }[]) => {
+    async (entrees: { produitId: string; emplacementId: string | null; quantite?: number | null }[]) => {
       if (entrees.length === 0) return true
       const { error } = await supabase.from('inventory_items').insert(
         entrees.map((e) => ({
@@ -140,6 +148,7 @@ export function useInventaire(householdId: string) {
           generic_product_id: e.produitId,
           location_id: e.emplacementId,
           stock_state: 'full' as const,
+          quantity: e.quantite ?? null,
         })),
       )
       if (error) {
@@ -154,7 +163,7 @@ export function useInventaire(householdId: string) {
 
   /** Crée un produit propre au foyer (absent du catalogue commun) et l'ajoute à l'inventaire. */
   const creerEtAjouter = useCallback(
-    async (nom: string, categorieId: string, emplacement: Emplacement | null) => {
+    async (nom: string, categorieId: string, emplacement: Emplacement | null, mesure: NouvelleMesure) => {
       const { data, error } = await supabase
         .from('generic_products')
         .insert({
@@ -162,6 +171,7 @@ export function useInventaire(householdId: string) {
           name: nom.trim(),
           category_id: categorieId,
           suggested_location: emplacement?.kind ?? null,
+          ...mesure,
         })
         .select('id')
         .single()

@@ -75,8 +75,11 @@ Logo : un panier au trait, couleur `#eef0ea` sur un carré `--accent` aux coins 
 | Bouton principal | `.bouton-principal` | Plein `--accent`, texte blanc, 50 px, rayon 14 ; un seul par écran |
 | Bouton secondaire | `.bouton-secondaire` | Fond `--accent-pale`, texte `--accent-fonce` |
 | Lien | `.bouton-lien` | Texte `--accent` en 600, sans soulignement |
-| Choix plein / bas / fini | `.etat-boutons` | Segments sur fond `--fond` ; le segment choisi est plein, de la couleur de l'état |
-| Compteur | `.compteur` | Boutons de 40 px sur fond `--fond`, icônes moins et plus |
+| Quantité | `.compteur` (composant `Quantite`) | − nombre + : boutons de 40 px sur fond `--fond`, nombre en 600 à chiffres fixes (« 2 ½ », « 3/10 ») ; toucher le nombre ouvre l'éditeur |
+| Mesurer | `.mesurer` | Produit pas encore mesuré : bouton `--accent-pale` à la place du compteur |
+| Ligne de produit | `.ligne-nom` | Nom (16 px) et étiquette d'état, puis sous-titre 13 px `--texte-doux` : unité, paquets ou « pas encore mesuré » |
+| Éditeur de quantité | `.editeur-quantite` | Dans la ligne ouverte : nombre tapé et boutons de paquet (à l'unité) ou contenants pleins et entamé (contenant), puis « Racheter quand il reste » |
+| Fractions | `.fractions` | Segments sur fond `--fond`, 4 par ligne (quarts) ou 5 (dixièmes) ; le choix est plein `--accent` ; 5/10 s'écrit ½ |
 | Étiquette | `.etat`, `.etiquette` | Pilule de 12 px : « bas » ambre, « fini » rouge, « auto » gris |
 | Barre d'onglets | `.barre-onglets` | Pilule blanche flottante de 64 px, à 12 px des bords et au-dessus de la zone sûre de l'iPhone ; onglet actif sur fond `--accent-pale` |
 | Message | `.message` | Fond `--accent-pale`, texte `--accent-fonce` |
@@ -86,4 +89,5 @@ Logo : un panier au trait, couleur `#eef0ea` sur un carré `--accent` aux coins 
 
 - Texte : contraste d'au moins 4,5:1. Contrôles et icônes seules : au moins 3:1.
 - L'état ne repose jamais sur la couleur seule : « bas » et « fini » sont toujours écrits.
+- Les quantités s'écrivent avec les fractions ¼ ½ ¾ et en dixièmes (3/10) ; l'unité s'accorde au pluriel à partir de 2 (« 1 ½ sachet », « 2 sachets »).
 - Vrais `<button>`, `<input>` et `<label>`, avec un contour de focus visible (`--accent`).

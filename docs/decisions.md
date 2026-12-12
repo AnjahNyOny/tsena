@@ -2,6 +2,17 @@
 
 Chaque décision avec sa date et sa raison. Les plus récentes en haut.
 
+## 2026-12-12 — Quantités précises
+
+| Décision | Raison |
+| --- | --- |
+| Plein / bas / fini remplacés par une quantité avec unité pour chaque produit ; l'état se déduit de la quantité et d'un seuil « racheter quand il reste » | « Plein, bas, fini » prêtait à confusion ; la famille veut savoir ce qui reste (beurre ¼, lait 2 ½ sachets, œufs 11) |
+| Deux façons de compter : à l'unité (avec format de paquet facultatif) ou en contenants par quarts ; les gros sacs (riz, farine, sucre) par dixièmes | Couvre tous les exemples donnés par la famille sans compliquer la saisie |
+| Unités, seuils et achat habituel déduits pour les 72 produits du catalogue ; une unité choisie à la création pour les produits du foyer | Demande de l'utilisateur (« tu peux en déduire un pour chaque produit ») |
+| Un produit coché « acheté » gagne son achat habituel (3 sachets de lait, 1 paquet de 12 rouleaux…) | L'inventaire reste juste sans saisie après les courses |
+| Un produit sans quantité reste « pas encore mesuré » et garde son état ; la vérification demande sa quantité | Les 40 produits du vrai foyer n'ont pas de quantité connue |
+| Les vérifications gardent les quantités avant et après | Servira à prévoir la consommation (étape 4) |
+
 ## 2026-12-12 — Rappel des courses et refonte visuelle
 
 | Décision | Raison |

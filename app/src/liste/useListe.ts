@@ -2,13 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { estErreurReseau, messageErreur } from '../lib/erreurs'
 import { ecrire, lire } from '../lib/stockage'
 import { supabase, type Tables } from '../lib/supabase'
+import { COLONNES_MESURE, type Mesure } from '../inventaire/mesure'
 import { appliquer, type Article, type Operation } from './operations'
 
-export type Produit = Pick<Tables<'generic_products'>, 'id' | 'name' | 'category_id' | 'household_id'>
+export type Produit = Pick<Tables<'generic_products'>, 'id' | 'name' | 'category_id' | 'household_id'> & Mesure
 export type Categorie = Pick<Tables<'categories'>, 'id' | 'name' | 'slug' | 'sort_order'>
 export type Stock = {
   generic_product_id: string
   stock_state: Tables<'inventory_items'>['stock_state']
+  quantity: number | null
   location: string | null
 }
 
@@ -50,11 +52,11 @@ export function useListe(householdId: string, userId: string) {
   const charger = useCallback(async () => {
     const [liste, catalogue, cats, inventaire] = await Promise.all([
       supabase.from('shopping_list_items').select('*').eq('household_id', householdId).order('created_at'),
-      supabase.from('generic_products').select('id, name, category_id, household_id').order('name'),
+      supabase.from('generic_products').select(`id, name, category_id, household_id, ${COLONNES_MESURE}`).order('name'),
       supabase.from('categories').select('id, name, slug, sort_order').order('sort_order'),
       supabase
         .from('inventory_items')
-        .select('generic_product_id, stock_state, locations(name)')
+        .select('generic_product_id, stock_state, quantity, locations(name)')
         .eq('household_id', householdId),
     ])
 
@@ -71,6 +73,7 @@ export function useListe(householdId: string, userId: string) {
       const suivants = inventaire.data.map((i) => ({
         generic_product_id: i.generic_product_id,
         stock_state: i.stock_state,
+        quantity: i.quantity,
         location: i.locations?.name ?? null,
       }))
       setStocks(suivants)

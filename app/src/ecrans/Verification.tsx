@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Compteur, EtatBoutons } from '../composants/EtatBoutons'
+import { EditeurQuantite, Quantite } from '../composants/Quantite'
+import { MESURE_PAR_DEFAUT, sousTitre } from '../inventaire/mesure'
 import { etatDeduit, useInventaire, type Element, type Etat } from '../inventaire/useInventaire'
 import { messageErreur } from '../lib/erreurs'
 import { supabase } from '../lib/supabase'
@@ -15,8 +16,8 @@ function depuis(date: string): string {
 
 type Session = {
   checkId: string
-  /** État de chaque produit au début de la vérification. */
-  depart: Map<string, Etat>
+  /** État et quantité de chaque produit au début de la vérification. */
+  depart: Map<string, { etat: Etat; quantite: number | null }>
   /** Produits de chaque étape, dans un ordre figé au départ (pour qu'ils ne bougent pas pendant qu'on touche). */
   etapes: { nom: string; ids: string[] }[]
 }
@@ -31,7 +32,9 @@ export function Verification({ householdId, onVoirListe }: { householdId: string
   const [derniere, setDerniere] = useState<string | null>(null)
   const [erreur, setErreur] = useState<string | null>(null)
   const [enCours, setEnCours] = useState(false)
+  const [ouvert, setOuvert] = useState<string | null>(null)
 
+  const produitParId = useMemo(() => new Map(produits.map((p) => [p.id, p])), [produits])
   const nomParProduit = useMemo(() => new Map(produits.map((p) => [p.id, p.name])), [produits])
   const elementParId = useMemo(() => new Map(elements.map((e) => [e.id, e])), [elements])
   const nom = (e: Element) => nomParProduit.get(e.generic_product_id) ?? 'Produit'
@@ -83,31 +86,32 @@ export function Verification({ householdId, onVoirListe }: { householdId: string
           .map((e) => e.id),
       }))
 
-    setSession({ checkId: data.id, depart: new Map(elements.map((e) => [e.id, e.stock_state])), etapes })
+    setSession({
+      checkId: data.id,
+      depart: new Map(elements.map((e) => [e.id, { etat: e.stock_state, quantite: e.quantity }])),
+      etapes,
+    })
     setEtape(0)
     setBilan(null)
   }
 
-  async function enregistrer(element: Element, changement: { etat: Etat } | { quantite: number }) {
+  async function enregistrer(element: Element, quantite: number) {
     if (!session) return
-    const ok =
-      'etat' in changement
-        ? await inv.changerEtat(element, changement.etat)
-        : await inv.changerQuantite(element, changement.quantite)
+    const ok = await inv.changerQuantite(element, quantite)
     if (!ok) return
 
-    const nouvelEtat =
-      'etat' in changement
-        ? changement.etat
-        : etatDeduit({ ...element, quantity: Math.max(0, changement.quantite) })
+    const nouvelEtat = etatDeduit({ ...element, quantity: Math.max(0, quantite) })
+    const depart = session.depart.get(element.id)
 
     const { error } = await supabase.from('inventory_check_results').upsert(
       {
         check_id: session.checkId,
         inventory_item_id: element.id,
         household_id: householdId,
-        previous_state: session.depart.get(element.id) ?? element.stock_state,
+        previous_state: depart?.etat ?? element.stock_state,
         new_state: nouvelEtat,
+        previous_quantity: depart ? depart.quantite : element.quantity,
+        new_quantity: Math.max(0, quantite),
       },
       { onConflict: 'check_id,inventory_item_id' },
     )
@@ -122,7 +126,7 @@ export function Verification({ householdId, onVoirListe }: { householdId: string
 
     // Produits passés à « bas » ou « fini » pendant la vérification : la base les a mis dans la liste.
     const ajoutes = elements
-      .filter((e) => e.stock_state !== 'full' && session.depart.get(e.id) !== e.stock_state)
+      .filter((e) => e.stock_state !== 'full' && session.depart.get(e.id)?.etat !== e.stock_state)
       .map(nom)
     setBilan({ ajoutes })
     setSession(null)
@@ -168,7 +172,7 @@ export function Verification({ householdId, onVoirListe }: { householdId: string
         <div className="carte">
           <p>
             Le tour rapide du frigo, du congélateur et du garde-manger. Idéalement la veille des courses : pour chaque
-            produit, indique s’il est plein, bas ou fini. Ce qui manque passe tout seul dans la liste.
+            produit, ajuste ce qui reste. Ce qui passe sous son seuil entre tout seul dans la liste.
           </p>
           <p className="discret">
             {derniere ? `Dernière vérification : ${depuis(derniere)}.` : 'Aucune vérification pour l’instant.'}
@@ -204,20 +208,48 @@ export function Verification({ householdId, onVoirListe }: { householdId: string
         {courante.ids
           .map((id) => elementParId.get(id))
           .filter((e): e is Element => Boolean(e))
-          .map((e) => (
-            <li key={e.id} className="ligne-inventaire">
-              <div className="ligne-haut">
-                <span className="ligne-nom">
-                  <span className="nom">{nom(e)}</span>
-                </span>
-                {e.track_quantity ? (
-                  <Compteur quantite={e.quantity ?? 0} onChange={(q) => enregistrer(e, { quantite: q })} nom={nom(e)} />
-                ) : (
-                  <EtatBoutons etat={e.stock_state} onChange={(etat) => enregistrer(e, { etat })} nom={nom(e)} />
+          .map((e) => {
+            const mesure = produitParId.get(e.generic_product_id) ?? MESURE_PAR_DEFAUT
+            const sous = sousTitre(e.quantity, mesure)
+            return (
+              <li key={e.id} className="ligne-inventaire">
+                <div className="ligne-haut">
+                  <button
+                    type="button"
+                    className="ligne-nom"
+                    onClick={() => setOuvert(ouvert === e.id ? null : e.id)}
+                    aria-expanded={ouvert === e.id}
+                  >
+                    <span className="ligne-titre">
+                      <span className="nom">{nom(e)}</span>
+                      {e.stock_state !== 'full' && (
+                        <span className={`etat etat-${e.stock_state}`}>{e.stock_state === 'low' ? 'bas' : 'fini'}</span>
+                      )}
+                    </span>
+                    {sous && <span className="sous-titre">{sous}</span>}
+                  </button>
+                  <Quantite
+                    quantite={e.quantity}
+                    mesure={mesure}
+                    nom={nom(e)}
+                    onChange={(q) => enregistrer(e, q)}
+                    onOuvrir={() => setOuvert(e.id)}
+                  />
+                </div>
+                {ouvert === e.id && (
+                  <div className="details">
+                    <EditeurQuantite
+                      quantite={e.quantity}
+                      mesure={mesure}
+                      seuil={e.min_quantity}
+                      onChange={(q) => enregistrer(e, q)}
+                      onSeuil={(seuil) => inv.modifier(e, { min_quantity: seuil })}
+                    />
+                  </div>
                 )}
-              </div>
-            </li>
-          ))}
+              </li>
+            )
+          })}
       </ul>
 
       {erreur && <p className="erreur" role="alert">{erreur}</p>}

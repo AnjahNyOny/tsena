@@ -614,9 +614,11 @@ button:disabled {
 .ligne-nom {
   flex: 1;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
   min-height: 44px;
   padding: 0;
   background: none;
@@ -625,51 +627,23 @@ button:disabled {
   cursor: pointer;
 }
 
-span.ligne-nom {
-  cursor: default;
-}
-
-.etat-boutons {
-  flex: none;
+.ligne-titre {
   display: flex;
-  padding: 3px;
-  background: var(--fond);
-  border-radius: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-.etat-bouton {
-  min-width: 48px;
-  min-height: 40px;
-  padding: 0 0.5rem;
-  background: none;
-  border: none;
-  border-radius: 9px;
+.sous-titre {
   font-size: 0.8125rem;
-  font-weight: 600;
   color: var(--texte-doux);
-  cursor: pointer;
-}
-
-.etat-bouton-full[aria-checked='true'] {
-  background: var(--accent);
-  color: #fff;
-}
-
-.etat-bouton-low[aria-checked='true'] {
-  background: var(--bas-plein);
-  color: #fff;
-}
-
-.etat-bouton-out[aria-checked='true'] {
-  background: var(--fini);
-  color: #fff;
 }
 
 .compteur {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 4px;
 }
 
 .compteur button {
@@ -684,11 +658,129 @@ span.ligne-nom {
   cursor: pointer;
 }
 
-.compteur span {
-  min-width: 2.5ch;
+.compteur .compteur-valeur {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 48px;
+  height: 40px;
+  padding: 0 4px;
+  background: none;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mesurer {
+  flex: none;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  background: var(--accent-pale);
+  border: none;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-fonce);
+  cursor: pointer;
+}
+
+.editeur-quantite {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 0.25rem;
+}
+
+.ligne-mesure,
+.ligne-seuil {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--texte-doux);
+}
+
+.details .ligne-seuil {
+  flex-direction: row;
+}
+
+.ligne-mesure input {
+  width: 88px;
+  min-height: 44px;
   text-align: center;
+  font-weight: 600;
+}
+
+.ligne-seuil select {
+  width: auto;
+  min-width: 150px;
+  min-height: 44px;
+  color: var(--texte);
+}
+
+.seuil-unites {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--texte);
+}
+
+.seuil-unites input {
+  width: 64px;
+  min-height: 44px;
+  text-align: center;
+}
+
+.champ-fraction {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--texte-doux);
+}
+
+.fractions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  background: var(--fond);
+  border-radius: 12px;
+}
+
+.fractions-10 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.fractions button {
+  min-height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 9px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--texte-doux);
+  cursor: pointer;
+}
+
+.fractions button[aria-checked='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.boutons-paquet {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.boutons-paquet .bouton-secondaire {
+  min-height: 44px;
+  font-size: 0.9375rem;
 }
 
 .details {
