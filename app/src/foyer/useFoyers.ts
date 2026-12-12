@@ -18,13 +18,18 @@ export function useFoyers(userId: string) {
   const [loading, setLoading] = useState(true)
   const [erreur, setErreur] = useState<string | null>(null)
 
-  const recharger = useCallback(async () => {
-    const { data, error } = await supabase
-      .from('household_members')
-      .select('household_id, role, display_name, households(name)')
-      .eq('user_id', userId)
-      .order('joined_at')
+  const lireAppartenances = useCallback(
+    () =>
+      supabase
+        .from('household_members')
+        .select('household_id, role, display_name, households(name)')
+        .eq('user_id', userId)
+        .order('joined_at'),
+    [userId],
+  )
 
+  const appliquer = useCallback((resultat: Awaited<ReturnType<typeof lireAppartenances>>) => {
+    const { data, error } = resultat
     if (error) {
       setErreur(messageErreur(error))
     } else {
@@ -39,12 +44,19 @@ export function useFoyers(userId: string) {
       )
     }
     setLoading(false)
-  }, [userId])
+  }, [])
 
   useEffect(() => {
-    // Chargement initial depuis Supabase : l'état est mis à jour à la réception.
-    void recharger()
-  }, [recharger])
+    let annule = false
+    lireAppartenances().then((resultat) => {
+      if (!annule) appliquer(resultat)
+    })
+    return () => {
+      annule = true
+    }
+  }, [lireAppartenances, appliquer])
+
+  const recharger = useCallback(async () => appliquer(await lireAppartenances()), [lireAppartenances, appliquer])
 
   const choisir = useCallback((householdId: string) => {
     localStorage.setItem(CLE_FOYER_ACTIF, householdId)

@@ -205,7 +205,7 @@ Tout est gratuit. Les raisons sont dans [decisions.md](decisions.md#2026-12-11--
 | Couche | Choix |
 | --- | --- |
 | App | PWA en React + TypeScript + Vite (`vite-plugin-pwa`), installée sur l'écran d'accueil des iPhone (Safari) et du Samsung (Chrome) |
-| Hors ligne | IndexedDB (Dexie) et file d'actions synchronisée à l'ouverture |
+| Hors ligne | Cache et file de changements dans le stockage du téléphone, envoyés au retour du réseau ou à l'ouverture |
 | Scan | ZXing (bibliothèque JS) |
 | Backend | Supabase gratuit : Postgres avec sécurité par ligne (`household_id`), authentification, temps réel, stockage des photos, Edge Functions, `pg_cron` |
 | Lecture des reçus | Masquage des données de paiement sur le téléphone (au mieux), puis Edge Function → API Gemini (quota gratuit) |

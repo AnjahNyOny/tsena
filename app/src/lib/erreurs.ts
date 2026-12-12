@@ -20,15 +20,27 @@ export function messageErreur(error: unknown): string {
       return 'Trop de tentatives. Réessaie dans quelques minutes.'
     case 'signup_disabled':
       return 'La création de compte est désactivée.'
+    case '23505':
+      return 'Déjà dans la liste.'
     case 'P0002':
       return 'Code d’invitation invalide ou expiré.'
     case '42501':
       return message?.includes('administrateur') ? message : 'Action non autorisée.'
   }
 
-  if (message?.toLowerCase().includes('failed to fetch')) {
+  if (estErreurReseau(error)) {
     return 'Pas de connexion Internet. Réessaie quand tu seras connecté.'
   }
 
   return message || 'Une erreur inattendue est survenue.'
+}
+
+/**
+ * Vrai si l'erreur vient d'une absence de réseau (et non d'un refus du serveur).
+ * Chrome dit « Failed to fetch », Safari « Load failed ».
+ */
+export function estErreurReseau(error: unknown): boolean {
+  if (typeof navigator !== 'undefined' && !navigator.onLine) return true
+  const message = (error as { message?: string } | null)?.message ?? ''
+  return /failed to fetch|load failed|network|fetch failed/i.test(message)
 }

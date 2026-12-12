@@ -5,6 +5,7 @@ import { BientotDisponible } from './ecrans/BientotDisponible'
 import { Bienvenue } from './ecrans/Bienvenue'
 import { Connexion } from './ecrans/Connexion'
 import { Foyer } from './ecrans/Foyer'
+import { Liste } from './ecrans/Liste'
 import { useFoyers } from './foyer/useFoyers'
 import { isSupabaseConfigured } from './lib/supabase'
 
@@ -65,9 +66,7 @@ function Espace({ session }: { session: Session }) {
   return (
     <div className="espace">
       <div className="contenu">
-        {onglet === 'liste' && (
-          <BientotDisponible titre="Liste de courses" description="La liste partagée en temps réel, avec le mode magasin." />
-        )}
+        {onglet === 'liste' && <Liste key={actif.householdId} householdId={actif.householdId} userId={userId} />}
         {onglet === 'inventaire' && (
           <BientotDisponible titre="Inventaire" description="Ce qu’il y a à la maison, emplacement par emplacement." />
         )}

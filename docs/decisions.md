@@ -2,6 +2,16 @@
 
 Chaque décision avec sa date et sa raison. Les plus récentes en haut.
 
+## 2026-12-11 — Liste de courses
+
+| Décision | Raison |
+| --- | --- |
+| Hors ligne : la liste, le catalogue et l'état du stock sont gardés dans le stockage simple du téléphone (`localStorage`) ; chaque changement est appliqué tout de suite à l'écran et mis dans une file envoyée au retour du réseau | Une liste fait quelques dizaines d'articles : pas besoin d'IndexedDB ni de Dexie (retiré). À revoir si le volume grandit |
+| Les identifiants des nouveaux articles sont créés sur le téléphone | Un article ajouté hors ligne garde le même identifiant une fois envoyé : pas de doublon ni de confusion |
+| En cas de conflit, le dernier changement reçu par le serveur gagne | Simple et suffisant pour une famille ; on sait qui a coché quoi (`checked_by`) |
+| Temps réel : chaque changement signalé déclenche un rechargement de la liste | Plus robuste que de fusionner les événements un par un |
+| « Terminer les courses » retire de la liste les articles du panier | L'historique des achats viendra des reçus à l'étape 2 |
+
 ## 2026-12-11 — Connexion
 
 | Décision | Raison |
@@ -34,7 +44,7 @@ Contraintes : 3 iPhone et 1 Samsung S23 Ultra ; connaissances en JavaScript/Type
 | **PWA** (app web installée sur l'écran d'accueil), pas d'app native | Distribuer une app native sur iPhone hors App Store exige le programme Apple Developer, payant ; une PWA s'installe gratuitement sur iPhone (Safari) comme sur Android (Chrome) |
 | **React + TypeScript + Vite**, avec `vite-plugin-pwa` | Connu de l'utilisateur ; pas besoin de rendu serveur pour une app familiale |
 | **Supabase**, offre gratuite : Postgres, authentification, temps réel, stockage, Edge Functions, `pg_cron` | Couvre tous les besoins de l'étape 1 et 2 sans serveur à gérer ; isolation par foyer avec la sécurité par ligne de Postgres |
-| Mode hors ligne : IndexedDB (Dexie) + file d'actions synchronisée à l'ouverture de l'app | iOS ne permet pas la synchronisation en arrière-plan pour les PWA |
+| Mode hors ligne : file d'actions synchronisée à l'ouverture de l'app ou au retour du réseau (stockage revu le jour même, voir « Liste de courses ») | iOS ne permet pas la synchronisation en arrière-plan pour les PWA |
 | Scan des codes-barres avec ZXing (bibliothèque JS) | Safari n'a pas l'API `BarcodeDetector` |
 | Photos compressées sur le téléphone (~300 Ko) avant envoi | 1 Go de stockage gratuit ≈ 3 000 photos, soit plusieurs années de reçus |
 | Notifications par Web Push, envoyées depuis une Edge Function | Fonctionne sur iPhone (iOS 16.4+) seulement si l'app est installée sur l'écran d'accueil : à expliquer à l'installation |
