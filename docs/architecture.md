@@ -163,7 +163,7 @@ Chaque donnée est privée à un foyer, ou partagée dans le catalogue commun.
 | `locations` | Emplacements : frigo, congélateur, garde-manger… | Privé |
 | `categories` | Catégories de budget : alimentation, maison, hygiène… | Partagé |
 | `generic_products` | Produits génériques (« Lait 3,25 % »), catégorie, unité de référence (L, kg, unité), prix réglementé oui/non | Partagé |
-| `items` | Articles précis : code-barres, marque, format (quantité + unité), lien vers le produit générique | Partagé |
+| `items` | Articles précis : code-barres (normalisé à 14 chiffres), nom, marque, format (quantité + unité), lien vers le produit générique, origine (reçu, Open Food Facts, saisie) | Commun (ajouté par migration) ou propre au foyer, prioritaire |
 | `plu_codes` | Code PLU → produit générique | Partagé |
 | `chains` | Enseignes, avec leurs règles de lecture (rabais inclus ou non, codes imprimés…) | Partagé |
 | `stores` | Succursales : enseigne, numéro de magasin, adresse, numéros TPS/TVQ | Partagé |

@@ -205,5 +205,6 @@ export function useInventaire(householdId: string) {
     creerEtAjouter,
     retirer,
     emplacementSuggere,
+    recharger: charger,
   }
 }

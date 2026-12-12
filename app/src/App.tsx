@@ -6,15 +6,17 @@ import { Connexion } from './ecrans/Connexion'
 import { Foyer } from './ecrans/Foyer'
 import { Inventaire } from './ecrans/Inventaire'
 import { Liste } from './ecrans/Liste'
+import { Scanner } from './ecrans/Scanner'
 import { Verification } from './ecrans/Verification'
 import { useFoyers } from './foyer/useFoyers'
 import { isSupabaseConfigured } from './lib/supabase'
 
-type Onglet = 'liste' | 'inventaire' | 'verifier' | 'foyer'
+type Onglet = 'liste' | 'inventaire' | 'scanner' | 'verifier' | 'foyer'
 
 const ONGLETS: { id: Onglet; libelle: string; icone: string }[] = [
   { id: 'liste', libelle: 'Liste', icone: '🛒' },
   { id: 'inventaire', libelle: 'Inventaire', icone: '🏠' },
+  { id: 'scanner', libelle: 'Scanner', icone: '📷' },
   { id: 'verifier', libelle: 'Vérifier', icone: '✅' },
   { id: 'foyer', libelle: 'Foyer', icone: '👥' },
 ]
@@ -69,6 +71,7 @@ function Espace({ session }: { session: Session }) {
       <div className="contenu">
         {onglet === 'liste' && <Liste key={actif.householdId} householdId={actif.householdId} userId={userId} />}
         {onglet === 'inventaire' && <Inventaire key={actif.householdId} householdId={actif.householdId} />}
+        {onglet === 'scanner' && <Scanner key={actif.householdId} householdId={actif.householdId} />}
         {onglet === 'verifier' && (
           <Verification key={actif.householdId} householdId={actif.householdId} onVoirListe={() => setOnglet('liste')} />
         )}

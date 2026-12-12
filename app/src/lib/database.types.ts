@@ -345,6 +345,67 @@ export type Database = {
           },
         ]
       }
+      items: {
+        Row: {
+          brand: string | null
+          created_at: string
+          created_by: string | null
+          format_quantity: number | null
+          format_unit: Database["public"]["Enums"]["format_unit"] | null
+          generic_product_id: string
+          gtin: string
+          household_id: string | null
+          id: string
+          name: string | null
+          source: Database["public"]["Enums"]["item_source"]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand?: string | null
+          created_at?: string
+          created_by?: string | null
+          format_quantity?: number | null
+          format_unit?: Database["public"]["Enums"]["format_unit"] | null
+          generic_product_id: string
+          gtin: string
+          household_id?: string | null
+          id?: string
+          name?: string | null
+          source?: Database["public"]["Enums"]["item_source"]
+          updated_at?: string
+        }
+        Update: {
+          brand?: string | null
+          created_at?: string
+          created_by?: string | null
+          format_quantity?: number | null
+          format_unit?: Database["public"]["Enums"]["format_unit"] | null
+          generic_product_id?: string
+          gtin?: string
+          household_id?: string | null
+          id?: string
+          name?: string | null
+          source?: Database["public"]["Enums"]["item_source"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "items_generic_product_id_fkey"
+            columns: ["generic_product_id"]
+            isOneToOne: false
+            referencedRelation: "generic_products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "items_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       locations: {
         Row: {
           created_at: string
@@ -463,6 +524,8 @@ export type Database = {
       }
     }
     Enums: {
+      format_unit: "g" | "kg" | "ml" | "l" | "each"
+      item_source: "receipt" | "open_food_facts" | "manual"
       list_origin: "manual" | "auto" | "check"
       list_status: "pending" | "bought"
       location_kind: "fridge" | "freezer" | "pantry" | "storage" | "other"
@@ -596,6 +659,8 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      format_unit: ["g", "kg", "ml", "l", "each"],
+      item_source: ["receipt", "open_food_facts", "manual"],
       list_origin: ["manual", "auto", "check"],
       list_status: ["pending", "bought"],
       location_kind: ["fridge", "freezer", "pantry", "storage", "other"],

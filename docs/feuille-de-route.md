@@ -36,9 +36,9 @@ Légende : ✅ fait · 🔨 en cours · ⏳ attend autre chose · ⬜ à faire
 
 | | Fonctionnalité | Notes |
 | --- | --- | --- |
-| 🔨 | Scan des codes-barres : état du stock, plein / bas / fini, ajout à la liste | Codes connus d'avance grâce au reçu Maxi |
-| 🔨 | Formats des articles (2 L, 170 g…) | Saisis au scan ou trouvés dans Open Food Facts |
-| 🔨 | Alertes de péremption dans l'app | La notification sur le téléphone viendra avec le rappel de l'étape 1 |
+| ✅ | Scan des codes-barres : état du stock, plein / bas / fini, ajout à la liste, code tapé à la main | 35 codes connus d'avance grâce au reçu Maxi ; code inconnu → Open Food Facts puis choix du produit |
+| ✅ | Formats des articles (2 L, 170 g…) | Saisis au scan ou trouvés dans Open Food Facts ; livres et onces converties |
+| ✅ | Alertes de péremption dans l'app (bandeau « À consommer bientôt » de l'inventaire, date au scan) | La notification sur le téléphone viendra avec le rappel de l'étape 1 |
 | ⏳ | Prix unitaires ($/kg, $/L) | Demande des prix : arrivent avec les reçus (étape 2) |
 | ⏳ | Estimation du coût du panier | Idem |
 

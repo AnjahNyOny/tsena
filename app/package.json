@@ -13,8 +13,10 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
+    "barcode-detector": "^3.2.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zxing-wasm": "^3.1.9"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

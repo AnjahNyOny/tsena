@@ -610,3 +610,215 @@ span.ligne-nom {
   gap: 0.75rem;
   margin-top: 1.25rem;
 }
+
+/* ---------------------------------------------------------------- Péremption */
+
+.alerte-peremption {
+  border-color: #f2c6c1;
+}
+
+.alerte-peremption h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.ligne-alerte {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- Scanner */
+
+.camera {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.75rem;
+  background: #111;
+  border-radius: var(--rayon);
+}
+
+.camera video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-viseur {
+  position: absolute;
+  inset: 30% 10%;
+  border: 3px solid rgb(255 255 255 / 0.85);
+  border-radius: 12px;
+  box-shadow: 0 0 0 999px rgb(0 0 0 / 0.25);
+}
+
+.camera-texte {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 1.5rem;
+  color: #fff;
+  text-align: center;
+}
+
+.centre {
+  text-align: center;
+}
+
+.petit {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.ligne-formulaire {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ligne-formulaire select {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.bouton-court {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.resultat-scan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.resultat-scan h2,
+.formulaire-article h2 {
+  margin: 0;
+}
+
+.resultat-scan p {
+  margin: 0;
+}
+
+.statut-stock {
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.statut-full {
+  background: var(--vert-pale);
+  color: var(--vert-fonce);
+}
+
+.statut-low {
+  background: #fff1cc;
+  color: #7a5600;
+}
+
+.statut-out {
+  background: #fde2df;
+  color: var(--rouge);
+}
+
+.statut-absent {
+  background: #eee9df;
+  color: var(--texte-doux);
+}
+
+.alerte-ligne {
+  align-self: flex-start;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.produit-choisi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0 0.25rem 0.8rem;
+  background: var(--vert-pale);
+  border-radius: 10px;
+}
+
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.puce {
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  background: var(--blanc);
+  border: 1px solid var(--vert);
+  border-radius: 999px;
+  color: var(--vert-fonce);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choix-produits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+}
+
+.choix-produits li + li {
+  border-top: 1px solid var(--bordure);
+}
+
+.choix-produits button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.choix-produits small {
+  color: var(--texte-doux);
+}
+
+.sous-formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--creme);
+  border-radius: 10px;
+  font-weight: 400;
+}
+
+.sous-formulaire label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 600;
+}

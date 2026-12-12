@@ -6,25 +6,9 @@ import {
   type Emplacement,
   type ProduitCatalogue,
 } from '../inventaire/useInventaire'
+import { alertePeremption, joursAvant } from '../inventaire/peremption'
 import { correspondanceExacte, rechercherProduits } from '../lib/recherche'
 import { PremiereVerification } from './PremiereVerification'
-
-const JOURS_ALERTE_PEREMPTION = 3
-
-/** « expiré », « expire aujourd'hui », « expire le 14 déc. », ou null si la date est lointaine. */
-function alertePeremption(date: string | null): string | null {
-  if (!date) return null
-  const aujourdhui = new Date()
-  aujourdhui.setHours(0, 0, 0, 0)
-  const echeance = new Date(`${date}T00:00:00`)
-  const jours = Math.round((echeance.getTime() - aujourdhui.getTime()) / 86_400_000)
-  if (jours < 0) return 'expiré'
-  if (jours === 0) return 'expire aujourd’hui'
-  if (jours <= JOURS_ALERTE_PEREMPTION) {
-    return `expire le ${echeance.toLocaleDateString('fr-CA', { day: 'numeric', month: 'short' })}`
-  }
-  return null
-}
 
 export function Inventaire({ householdId }: { householdId: string }) {
   const inv = useInventaire(householdId)
@@ -40,6 +24,15 @@ export function Inventaire({ householdId }: { householdId: string }) {
   const nom = (e: Element) => produitsParId.get(e.generic_product_id)?.name ?? 'Produit'
 
   const suggestions = useMemo(() => rechercherProduits(produits, saisie), [produits, saisie])
+
+  // Produits périmés ou qui expirent bientôt, du plus urgent au moins urgent.
+  const aConsommer = useMemo(
+    () =>
+      elements
+        .filter((e) => alertePeremption(e.expires_on) !== null)
+        .sort((a, b) => joursAvant(a.expires_on!) - joursAvant(b.expires_on!)),
+    [elements],
+  )
   const exacte = correspondanceExacte(suggestions, saisie)
 
   const groupes = useMemo(() => {
@@ -190,6 +183,31 @@ export function Inventaire({ householdId }: { householdId: string }) {
         </p>
       )}
 
+      {aConsommer.length > 0 && (
+        <div className="carte alerte-peremption" role="status">
+          <h2>À consommer bientôt</h2>
+          <ul className="liste-simple">
+            {aConsommer.map((e) => (
+              <li key={e.id}>
+                <button
+                  type="button"
+                  className="ligne-alerte"
+                  onClick={() => {
+                    setOuvert(e.id)
+                    requestAnimationFrame(() =>
+                      document.getElementById(`inv-${e.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+                    )
+                  }}
+                >
+                  <span>{nom(e)}</span>
+                  <span className="etat etat-out">{alertePeremption(e.expires_on)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {charge && elements.length === 0 && (
         <div className="carte vide">
           <p>L’inventaire est vide.</p>
@@ -232,7 +250,7 @@ function LigneInventaire({ element: e, nom, emplacements, ouvert, onOuvrir, inv 
   const alerte = alertePeremption(e.expires_on)
 
   return (
-    <li className="ligne-inventaire">
+    <li className="ligne-inventaire" id={`inv-${e.id}`}>
       <div className="ligne-haut">
         <button type="button" className="ligne-nom" onClick={onOuvrir} aria-expanded={ouvert}>
           <span className="nom">{nom}</span>
