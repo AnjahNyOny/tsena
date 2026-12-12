@@ -2,6 +2,14 @@
 
 Chaque décision avec sa date et sa raison. Les plus récentes en haut.
 
+## 2026-12-11 — Connexion
+
+| Décision | Raison |
+| --- | --- |
+| Connexion par courriel + mot de passe, **sans confirmation par courriel** (désactivée dans Supabase) | L'envoi de courriels intégré à Supabase est très limité en gratuit (quelques messages par heure, seulement vers l'équipe du projet). Un compte créé sans invitation ne voit rien |
+| Connexion Google ou lien magique (via Resend ou Brevo) : plus tard, si besoin | Demandent une configuration externe |
+| Mot de passe d'au moins 8 caractères | Minimum raisonnable ; imposé par l'app à l'inscription |
+
 ## 2026-12-11 — Schéma de base de données de l'étape 1
 
 Migrations : `supabase/migrations/`. Tests : `scripts/tester_schema.sh`.
