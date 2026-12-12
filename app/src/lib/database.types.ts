@@ -522,6 +522,7 @@ export type Database = {
         Args: { p_code: string; p_display_name: string }
         Returns: string
       }
+      ping: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       format_unit: "g" | "kg" | "ml" | "l" | "each"
