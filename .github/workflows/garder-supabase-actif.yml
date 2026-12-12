@@ -1,0 +1,36 @@
+# Évite la mise en pause du projet Supabase gratuit (inactif pendant une semaine, par exemple
+# pendant des vacances) : deux fois par semaine, appelle la fonction ping() de la base.
+#
+# L'URL et la clé publique sont les mêmes que dans l'app publiée : elles sont faites pour être
+# publiques, l'accès aux données est protégé par les droits et la sécurité par ligne.
+#
+# À savoir : GitHub suspend les tâches planifiées d'un dépôt sans aucun commit pendant 60 jours
+# (il prévient par courriel) ; il suffit alors de la réactiver dans l'onglet Actions.
+
+name: Garder Supabase actif
+
+on:
+  schedule:
+    - cron: '17 13 * * 1,4' # lundi et jeudi, 13 h 17 UTC
+  workflow_dispatch: # lancement manuel depuis l'onglet Actions
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Appeler ping() sur la base Supabase
+        env:
+          SUPABASE_URL: https://ssfynkyjdhqrmigpmzxi.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_SsUkEeG2kZaejzhaKEaB0Q_FcbxkgI1
+        run: |
+          code=$(curl --silent --show-error --output reponse.json --write-out '%{http_code}' \
+            --retry 3 --retry-delay 10 \
+            -X POST "$SUPABASE_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}')
+          echo "Réponse ($code) : $(cat reponse.json)"
+          test "$code" = "200"

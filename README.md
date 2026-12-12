@@ -61,6 +61,6 @@ npx supabase db push         # applique les nouvelles migrations au projet Supab
 ## Prochaines étapes
 
 1. Mettre l'app en ligne sur Cloudflare Workers et l'installer sur les téléphones.
-2. Tâche GitHub Actions qui évite la mise en pause de Supabase ; notification de rappel avant les courses.
+2. Notification de rappel la veille des courses.
 3. Ajouter des reçus Super C, dépanneur, Dollarama et pharmacie lors des prochaines courses.
 4. Tester Gemini sur le jeu de test et prototyper le masquage automatique des données de paiement.

@@ -194,5 +194,13 @@ exception when insufficient_privilege then
   raise notice 'OK un visiteur non connecté n''a accès à aucune table';
 end $$;
 
+select test.ok(public.ping() is not null, 'un visiteur non connecté peut appeler ping()');
+do $$ begin
+  perform public.is_household_member(gen_random_uuid());
+  raise exception 'ÉCHEC : un visiteur non connecté appelle is_household_member';
+exception when insufficient_privilege then
+  raise notice 'OK un visiteur non connecté ne peut pas appeler les fonctions d''appartenance';
+end $$;
+
 reset role;
 \echo 'Tous les tests du schéma sont passés.'
