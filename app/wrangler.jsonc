@@ -5,6 +5,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "tsena",
   "compatibility_date": "2026-12-01",
+  // Garde l'adresse tsena.<sous-domaine>.workers.dev active à chaque déploiement.
+  "workers_dev": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
