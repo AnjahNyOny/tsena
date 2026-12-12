@@ -1,9 +1,24 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { execSync } from 'node:child_process'
 import { VitePWA } from 'vite-plugin-pwa'
+
+// Version affichée dans l'app (page Foyer) : commit envoyé et heure du build.
+function commitCourant(): string {
+  const cloudflare = process.env.WORKERS_CI_COMMIT_SHA
+  if (cloudflare) return cloudflare.slice(0, 7)
+  try {
+    return execSync('git rev-parse --short HEAD').toString().trim()
+  } catch {
+    return 'local'
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
+  define: {
+    __VERSION_APP__: JSON.stringify({ commit: commitCourant(), date: new Date().toISOString() }),
+  },
   plugins: [
     react(),
     VitePWA({

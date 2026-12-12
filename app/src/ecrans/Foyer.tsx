@@ -108,6 +108,17 @@ export function Foyer({ foyer, userId }: { foyer: Appartenance; userId: string }
       <button type="button" className="bouton-secondaire" onClick={() => supabase.auth.signOut()}>
         Se déconnecter
       </button>
+
+      <p className="discret petit centre version">
+        Version du{' '}
+        {new Date(__VERSION_APP__.date).toLocaleString('fr-CA', {
+          day: 'numeric',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+        })}{' '}
+        ({__VERSION_APP__.commit})
+      </p>
     </section>
   )
 }
