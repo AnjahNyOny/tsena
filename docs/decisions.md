@@ -48,7 +48,7 @@ Contraintes : 3 iPhone et 1 Samsung S23 Ultra ; connaissances en JavaScript/Type
 | Scan des codes-barres avec ZXing (bibliothèque JS) | Safari n'a pas l'API `BarcodeDetector` |
 | Photos compressées sur le téléphone (~300 Ko) avant envoi | 1 Go de stockage gratuit ≈ 3 000 photos, soit plusieurs années de reçus |
 | Notifications par Web Push, envoyées depuis une Edge Function | Fonctionne sur iPhone (iOS 16.4+) seulement si l'app est installée sur l'écran d'accueil : à expliquer à l'installation |
-| Hébergement du front sur Cloudflare Pages, déployé depuis GitHub | Gratuit, sans limite de bande passante |
+| Hébergement du front sur Cloudflare, déployé depuis GitHub. Prévu sur Cloudflare Pages ; le tableau de bord ne propose plus que Workers (fichiers statiques), retenu le jour même | Gratuit, usage commercial permis, respecte le fichier `_headers` ; les requêtes de fichiers statiques ne sont pas facturées |
 | Tâche GitHub Actions hebdomadaire qui interroge la base | Supabase met en pause un projet gratuit inactif pendant une semaine (vacances, par exemple) |
 | Lecture des reçus : **API Gemini, quota gratuit** | Seule option d'IA de vision vraiment gratuite ; l'OCR local (Tesseract) lit mal les reçus thermiques froissés. Accepté par la famille, en sachant que Google peut réutiliser les photos envoyées sur ce quota |
 | **Masquage automatique** des données de paiement sur le téléphone avant l'envoi, au mieux de ce qui est possible | Préférence de la famille, sans être bloquante. Piste : un OCR local léger repère les lignes du type `************8042`, `AUTOR`, `NO.REF` et les noircit. Si le masquage échoue, la photo part quand même. À prototyper à l'étape 2 |

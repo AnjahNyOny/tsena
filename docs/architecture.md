@@ -210,7 +210,7 @@ Tout est gratuit. Les raisons sont dans [decisions.md](decisions.md#2026-12-11--
 | Backend | Supabase gratuit : Postgres avec sécurité par ligne (`household_id`), authentification, temps réel, stockage des photos, Edge Functions, `pg_cron` |
 | Lecture des reçus | Masquage des données de paiement sur le téléphone (au mieux), puis Edge Function → API Gemini (quota gratuit) |
 | Notifications | Web Push depuis une Edge Function, rappels planifiés par `pg_cron` |
-| Hébergement | Cloudflare Pages, déployé depuis GitHub ; tâche GitHub Actions hebdomadaire pour éviter la mise en pause de Supabase |
+| Hébergement | Cloudflare Workers (fichiers statiques), déployé depuis GitHub ; tâche GitHub Actions hebdomadaire pour éviter la mise en pause de Supabase |
 | Expérimentation | Python dans Google Colab |
 
 Limites gratuites à surveiller : 0,5 Go de base, 1 Go de stockage, mise en pause après une semaine sans activité.
