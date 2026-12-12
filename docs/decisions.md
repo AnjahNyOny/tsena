@@ -2,6 +2,21 @@
 
 Chaque décision avec sa date et sa raison. Les plus récentes en haut.
 
+## 2026-12-11 — Schéma de base de données de l'étape 1
+
+Migrations : `supabase/migrations/`. Tests : `scripts/tester_schema.sh`.
+
+| Décision | Raison |
+| --- | --- |
+| Catalogue commun = produits génériques avec `household_id` NULL, fournis avec l'app et en lecture seule ; un foyer peut créer ses propres produits, visibles de lui seul | Permet la première vérification guidée sans attendre le catalogue partagé entre foyers, reporté à plus tard |
+| Un membre peut appartenir à plusieurs foyers (table `household_members`) | Ne coûte rien maintenant ; utile pour une famille séparée ou des colocataires |
+| Rejoindre un foyer par code d'invitation à usage unique, valable 7 jours, créé par un administrateur | Simple à partager par texto ; pas besoin de connaître l'adresse courriel de l'autre |
+| La boucle inventaire ↔ liste est gérée dans la base (déclencheurs), pas dans l'app | Reste juste quel que soit le téléphone qui fait la modification, y compris après une synchronisation hors ligne |
+| Produit « bas » ou « fini » → ajouté automatiquement à la liste ; article coché « acheté » → produit remis à « plein » (quantité ajoutée si on la suit) | À l'étape 1, sans lecture des reçus, c'est le mode magasin qui met l'inventaire à jour |
+| Un seul article « à acheter » par produit et par foyer (index unique) | Anti-doublon garanti par la base, même si deux personnes ajoutent le même produit en même temps |
+| Liens entre tables d'un même foyer par clés étrangères composites `(household_id, id)` | Empêche d'utiliser l'emplacement ou la vérification d'un autre foyer, même en connaissant son identifiant |
+| Seul le nom affiché d'un membre est modifiable directement ; le rôle ne l'est pas | Un membre ne peut pas se donner le rôle d'administrateur |
+
 ## 2026-12-11 — Stack technique
 
 Contraintes : 3 iPhone et 1 Samsung S23 Ultra ; connaissances en JavaScript/TypeScript, React et Python ; code écrit surtout par Claude ; **aucun frais**.
