@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "transcription": {
+    "method": "manuelle, à partir des photos",
+    "by": "Claude",
+    "date": "2026-12-11",
+    "photos": [
+      "recus/photos/2026-12-11-maxi-pintendre-1.jpg",
+      "recus/photos/2026-12-11-maxi-pintendre-2.jpg"
+    ],
+    "photo_overlap": "La ligne ORANGES NAVEL DM et tout ce qui suit jusqu'à RACINE GINGE apparaissent sur les deux photos.",
+    "uncertain_fields": ["store.qst_number"]
+  },
+  "store": {
+    "chain": "Maxi",
+    "branch": "Maxi Pintendre",
+    "store_number": "7976",
+    "address": "712 Rte du Président-Kennedy, Lévis, QC",
+    "gst_number": "12223-5922 RT0001",
+    "qst_number": "1010070330TQ0002"
+  },
+  "date": "2026-12-11",
+  "time": "14:26",
+  "lines": [
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "FIVE ROSES", "code": "05150041042", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 5.50, "line_total": 5.50, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "THOMP BLANC HAR", "code": "05553611114", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 6.49, "line_total": 6.49, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "PRIMO ROTINI", "code": "05590005509", "code_type": "upc", "quantity": 2, "unit": "each", "unit_price": 2.19, "line_total": 4.38, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "RICE ROOSTER", "code": "05719730610", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 21.00, "line_total": 21.00, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "PC PAP HYG ULTDX", "code": "06038304154", "code_type": "upc", "quantity": 2, "unit": "each", "unit_price": 7.00, "line_total": 14.00, "flags": "FMRJ", "note": "Seul article taxé (TPS). Non alimentaire, pourtant classé au rayon épicerie."},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "NN HUILE TOURNE", "code": "06038370344", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 13.00, "line_total": 13.00, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "LAIT POUDRE", "code": "06038377913", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 10.49, "line_total": 10.49, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "PC CRMY COLSLAW", "code": "06038398524", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 3.00, "line_total": 3.00, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "H REAL MAYO", "code": "06840066290", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 9.49, "line_total": 9.49, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "INDOMIE NOUILLES", "code": "08968617079", "code_type": "upc", "quantity": 2, "unit": "each", "unit_price": 3.99, "line_total": 7.98, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "GRGI POIS TENDR", "code": "19056901160", "code_type": "upc", "quantity": 3, "unit": "each", "unit_price": 1.55, "line_total": 4.65, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "GRGI NIBLETS", "code": "19056910050", "code_type": "upc", "quantity": 2, "unit": "each", "unit_price": 1.55, "line_total": 3.10, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "LE GREC VINAIGR.", "code": "81013500995", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 4.50, "line_total": 4.50, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "BASIL CO COCO", "code": "885955670023", "code_type": "ean", "quantity": 2, "unit": "each", "unit_price": 3.79, "line_total": 7.58, "flags": "MRJ"},
+    {"type": "item", "department": "21-EPICERIE", "raw_text": "INDO NOUILL INST", "code": "899496300231", "code_type": "ean", "quantity": 2, "unit": "each", "unit_price": 3.99, "line_total": 7.98, "flags": "MRJ"},
+
+    {"type": "item", "department": "22-PRODUITS LAITIERS", "raw_text": "QUEBON LAIT HOMO", "code": "05587201601", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 8.53, "line_total": 8.53, "flags": "RQ", "note": "Même prix qu'à l'IGA : prix du lait réglementé au Québec."},
+    {"type": "item", "department": "22-PRODUITS LAITIERS", "raw_text": "SN OEUFS GROS BL", "code": "06038322293", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 10.19, "line_total": 10.19, "flags": "MRJ"},
+    {"type": "item", "department": "22-PRODUITS LAITIERS", "raw_text": "LACT BEURRE SALE", "code": "06609612330", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 7.50, "line_total": 7.50, "flags": "MRJ"},
+    {"type": "item", "department": "22-PRODUITS LAITIERS", "raw_text": "LACT BEURRE", "code": "06609612340", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 7.50, "line_total": 7.50, "flags": "MRJ"},
+    {"type": "item", "department": "22-PRODUITS LAITIERS", "raw_text": "PEQC CHEDDAR BLC", "code": "06820000533", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 4.97, "line_total": 4.97, "flags": "MRJ", "promo": true, "regular_unit_price": 7.00, "promo_limit": 8, "raw_detail": "$4.97 lmt 8, $7.00 ch / 1 @ $4.97 ch"},
+
+    {"type": "item", "department": "25-ALIMENTS NATURELS", "raw_text": "LAIT DE COCO SUP", "code": "80625321041", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 4.79, "line_total": 4.79, "flags": "MRJ"},
+
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "PC TOMATE RAISIN", "code": "06038310500", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 5.99, "line_total": 5.99, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "POMME TERRE 10LB", "code": "06148301475", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 6.49, "line_total": 6.49, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "OIGNONS DM", "code": "06148303300", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 2.49, "line_total": 2.49, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "ORANGES NAVEL DM", "code": "06148304150", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 3.49, "line_total": 3.49, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "POINTES BOK CHOY", "code": "06856714205", "code_type": "upc", "quantity": 2, "unit": "each", "unit_price": 5.00, "line_total": 10.00, "flags": "MRJ"},
+    {"type": "discount", "raw_text": "ARCP: ($5.00)", "line_total": -2.01, "applies_to_line": 25, "note": "Rabais sur une ligne à part, soustrait du sous-total. Sens exact de ($5.00) inconnu."},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "BOK CHOY", "code": "3163", "code_type": "plu", "quantity": 0.680, "unit": "kg", "unit_price": 8.80, "line_total": 5.98, "flags": "MRJ", "gross_weight": 0.685, "tare": 0.005},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "LIME", "code": "4048", "code_type": "plu", "quantity": 5, "unit": "each", "unit_price": 0.79, "line_total": 3.95, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "MANGUE ROUGE", "code": "4051", "code_type": "plu", "quantity": 4, "unit": "each", "unit_price": 1.75, "line_total": 7.00, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "CITRONS", "code": "4053", "code_type": "plu", "quantity": 5, "unit": "each", "unit_price": 0.99, "line_total": 4.95, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "HARICOTS VERTS", "code": "4066", "code_type": "plu", "quantity": 0.675, "unit": "kg", "unit_price": 8.80, "line_total": 5.94, "flags": "MRJ", "gross_weight": 0.680, "tare": 0.005},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "TOMATES ROMA", "code": "4087", "code_type": "plu", "quantity": 1.335, "unit": "kg", "unit_price": 8.80, "line_total": 11.75, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "MMES GRANNY SMTH", "code": "4139", "code_type": "plu", "quantity": 0.800, "unit": "kg", "unit_price": 6.59, "line_total": 5.27, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "AIL FRAIS", "code": "4610", "code_type": "plu", "quantity": 0.240, "unit": "kg", "unit_price": 13.21, "line_total": 3.17, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "RACINE GINGE", "code": "4612", "code_type": "plu", "quantity": 0.265, "unit": "kg", "unit_price": 6.59, "line_total": 1.75, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "AVOCATS", "code": "4771", "code_type": "plu", "quantity": 3, "unit": "each", "unit_price": 3.99, "line_total": 11.97, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "MANIOC", "code": "4819", "code_type": "plu", "quantity": 2.955, "unit": "kg", "unit_price": 4.39, "line_total": 12.97, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "COURONNE BROCOLI", "code": "87417800001", "code_type": "upc", "quantity": 2, "unit": "each", "unit_price": 2.49, "line_total": 4.98, "flags": "MRJ"},
+    {"type": "item", "department": "27-FRUITS ET LEGUMES", "raw_text": "GEN V BOSTON DUO", "code": "89578700019", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 3.50, "line_total": 3.50, "flags": "MRJ"},
+
+    {"type": "item", "department": "32-PRODUITS DE LA MER", "raw_text": "SQ TILAPIA ENTR", "code": "06148301110", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 9.00, "line_total": 9.00, "flags": "MRJ"},
+
+    {"type": "item", "department": "34-BOULANGERIE COMMERCIALE", "raw_text": "GADOUA PAIN BLAN", "code": "05657311203", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 3.99, "line_total": 3.99, "flags": "MRJ"},
+
+    {"type": "item", "department": "35-CHARCUTERIE", "raw_text": "VACHE RIT ORG", "code": "04175701141", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 11.50, "line_total": 11.50, "flags": "MRJ"},
+    {"type": "item", "department": "35-CHARCUTERIE", "raw_text": "RYL TRIO SSMARIN", "code": "06148301148", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 6.49, "line_total": 6.49, "flags": "MRJ"},
+    {"type": "item", "department": "35-CHARCUTERIE", "raw_text": "ROYAL PEPPERONI", "code": "06148301159", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 4.00, "line_total": 4.00, "flags": "MRJ"},
+    {"type": "item", "department": "35-CHARCUTERIE", "raw_text": "MSTRO CAPICOLLE", "code": "2279190", "code_type": "internal", "quantity": 1, "unit": "each", "unit_price": 7.07, "line_total": 7.07, "flags": "MRJ", "note": "Code interne au magasin (produit tranché ou pesé), introuvable dans une base publique."},
+    {"type": "item", "department": "35-CHARCUTERIE", "raw_text": "PC SPL SALAM GEN", "code": "2358920", "code_type": "internal", "quantity": 1, "unit": "each", "unit_price": 8.48, "line_total": 8.48, "flags": "MRJ"},
+    {"type": "item", "department": "35-CHARCUTERIE", "raw_text": "NOREL CRETONS", "code": "62333800004", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 4.00, "line_total": 4.00, "flags": "MRJ"},
+    {"type": "item", "department": "35-CHARCUTERIE", "raw_text": "ST-PAULIN - 170", "code": "77161510908", "code_type": "upc", "quantity": 1, "unit": "each", "unit_price": 6.49, "line_total": 6.49, "flags": "MRJ"}
+  ],
+  "subtotal": 337.27,
+  "taxes": [
+    {"type": "TPS", "rate": 0.05, "base": 14.00, "amount": 0.70}
+  ],
+  "total": 337.97,
+  "item_count": 71,
+  "savings": 2.01,
+  "payment": {"method": "credit"}
+}

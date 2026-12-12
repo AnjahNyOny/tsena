@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "transcription": {
+    "method": "manuelle, à partir de la photo",
+    "by": "Claude",
+    "date": "2026-12-11",
+    "photos": ["recus/photos/2026-10-25-iga-coop-st-anselme.jpg"],
+    "uncertain_fields": []
+  },
+  "store": {
+    "chain": "IGA",
+    "branch": "IGA Coop St-Anselme",
+    "store_number": "8299",
+    "address": "575 Route Bégin, St-Anselme, QC",
+    "phone": "418-885-4461",
+    "gst_number": "103540961",
+    "qst_number": "1000200863"
+  },
+  "date": "2026-10-25",
+  "time": "15:19",
+  "chain_rules": {
+    "discount_included_in_price": true,
+    "note": "Les lignes « RABAIS SUR LE PRIX COURANT » sont informatives : le prix de l'article est déjà réduit. Ne pas les soustraire."
+  },
+  "lines": [
+    {"type": "item", "department": "EPICERIE", "raw_text": "COMP HUILE DE CANOLA", "code": null, "code_type": null, "quantity": 1, "unit": "each", "unit_price": 11.99, "line_total": 11.99, "flags": "", "discount": 1.80, "discount_included": true},
+    {"type": "item", "department": "EPICERIE", "raw_text": "COCA CLASSIQUE", "code": null, "code_type": null, "quantity": 1, "unit": "each", "unit_price": 8.29, "line_total": 8.29, "flags": "FP", "note": "F = TPS, P = TVQ. Seul article taxé."},
+    {"type": "deposit", "raw_text": "+DEP PET", "line_total": 0.60, "applies_to_line": 1, "note": "Consigne, non taxée."},
+    {"type": "item", "department": "EPICERIE", "raw_text": "HELM VRAIE MAYO", "code": null, "code_type": null, "quantity": 1, "unit": "each", "unit_price": 6.99, "line_total": 6.99, "flags": "", "discount": 1.00, "discount_included": true},
+    {"type": "item", "department": "EPICERIE", "raw_text": "HELL MAYO H.OLIVE", "code": null, "code_type": null, "quantity": 1, "unit": "each", "unit_price": 6.99, "line_total": 6.99, "flags": "", "discount": 1.00, "discount_included": true},
+    {"type": "item", "department": "EPICERIE", "raw_text": "COMP OEUFS GROS", "code": null, "code_type": null, "quantity": 1, "unit": "each", "unit_price": 9.99, "line_total": 9.99, "flags": ""},
+    {"type": "item", "department": "EPICERIE", "raw_text": "QUEB LAIT 3.25% SAC", "code": null, "code_type": null, "quantity": 1, "unit": "each", "unit_price": 8.53, "line_total": 8.53, "flags": "", "note": "Même prix qu'au Maxi : prix du lait réglementé au Québec."},
+    {"type": "item", "department": "EPICERIE", "raw_text": "IOGO DUO DE FRAISES", "code": null, "code_type": null, "quantity": 1, "unit": "each", "unit_price": 7.69, "line_total": 7.69, "flags": "", "discount": 0.60, "discount_included": true},
+    {"type": "item", "department": "VIANDE", "raw_text": "VACH FROM ORIGINAL", "code": null, "code_type": null, "quantity": 1, "unit": "each", "unit_price": 8.49, "line_total": 8.49, "flags": "", "discount": 1.80, "discount_included": true, "note": "La Vache qui rit classée au rayon viande : le rayon imprimé n'est pas fiable pour catégoriser."},
+    {"type": "item", "department": "FRUITS/LEGUMES", "raw_text": "BANANE", "code": null, "code_type": null, "quantity": 1.165, "unit": "kg", "unit_price": 2.14, "line_total": 2.49, "flags": ""},
+    {"type": "item", "department": "BOULANGERIE", "raw_text": "SDF PAIN PARISIEN PR", "code": null, "code_type": null, "quantity": 1, "unit": "each", "unit_price": 3.99, "line_total": 3.99, "flags": ""},
+    {"type": "item", "department": "BOULANGERIE", "raw_text": "SDF PAIN PARISIEN PR", "code": null, "code_type": null, "quantity": 1, "unit": "each", "unit_price": 3.99, "line_total": 3.99, "flags": "", "note": "Même article imprimé deux fois au lieu d'une quantité de 2 : à regrouper."}
+  ],
+  "subtotal": 80.03,
+  "taxes": [
+    {"type": "TPS", "rate": 0.05, "base": 8.29, "amount": 0.41},
+    {"type": "TVQ", "rate": 0.09975, "base": 8.29, "amount": 0.83}
+  ],
+  "total": 81.27,
+  "item_count": 11,
+  "savings": 6.20,
+  "payment": {"method": "credit"}
+}

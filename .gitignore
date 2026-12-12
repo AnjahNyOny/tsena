@@ -1,0 +1,11 @@
+# Photos de reçus : contiennent des données personnelles (fin de numéro de carte, noms d'employés).
+# Les transcriptions dans recus/transcriptions/ sont versionnées, elles ne contiennent rien de personnel.
+recus/photos/
+
+# Système et outils
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+.claude/settings.local.json

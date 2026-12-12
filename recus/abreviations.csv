@@ -1,0 +1,59 @@
+enseigne,code,type_code,texte_recu,produit_generique_suppose,marque_supposee,format,confiance,remarque
+Maxi,05150041042,upc,FIVE ROSES,Farine tout usage,Five Roses,,moyenne,Le texte ne donne que la marque
+Maxi,05553611114,upc,THOMP BLANC HAR,Haricots blancs (?),Thompson (?),,basse,À confirmer avec le code-barres
+Maxi,05590005509,upc,PRIMO ROTINI,Pâtes rotini,Primo,,haute,
+Maxi,05719730610,upc,RICE ROOSTER,Riz,Rooster,,haute,Format inconnu (gros sac à 21 $)
+Maxi,06038304154,upc,PC PAP HYG ULTDX,Papier hygiénique,PC,,haute,Non alimentaire ; seul article taxé
+Maxi,06038370344,upc,NN HUILE TOURNE,Huile de tournesol,No Name,,haute,
+Maxi,06038377913,upc,LAIT POUDRE,Lait en poudre,Loblaw (préfixe 060383),,moyenne,Marque absente du texte ; le préfixe du code indique une marque maison Loblaw
+Maxi,06038398524,upc,PC CRMY COLSLAW,Vinaigrette crémeuse pour salade de chou,PC,,moyenne,
+Maxi,06840066290,upc,H REAL MAYO,Mayonnaise,Hellmann's,,haute,
+Maxi,08968617079,upc,INDOMIE NOUILLES,Nouilles instantanées,Indomie,,haute,
+Maxi,19056901160,upc,GRGI POIS TENDR,Petits pois en conserve,Green Giant,,haute,
+Maxi,19056910050,upc,GRGI NIBLETS,Maïs en grains en conserve,Green Giant,,haute,
+Maxi,81013500995,upc,LE GREC VINAIGR.,Vinaigrette grecque,Le Grec (?),,moyenne,
+Maxi,885955670023,ean,BASIL CO COCO,Produit à base de coco (?),Basil Co (?),,basse,À confirmer avec le code-barres
+Maxi,899496300231,ean,INDO NOUILL INST,Nouilles instantanées,Indomie,,haute,Autre variante qu'INDOMIE NOUILLES
+Maxi,05587201601,upc,QUEBON LAIT HOMO,Lait 3.25 %,Québon,,haute,Prix réglementé
+Maxi,06038322293,upc,SN OEUFS GROS BL,Œufs gros,Sans nom,,haute,
+Maxi,06609612330,upc,LACT BEURRE SALE,Beurre salé,Lactantia,,haute,
+Maxi,06609612340,upc,LACT BEURRE,Beurre (non salé ?),Lactantia,,moyenne,
+Maxi,06820000533,upc,PEQC CHEDDAR BLC,Cheddar blanc,P'tit Québec (?),,moyenne,
+Maxi,80625321041,upc,LAIT DE COCO SUP,Lait de coco,,,moyenne,
+Maxi,06038310500,upc,PC TOMATE RAISIN,Tomates raisins,PC,,haute,
+Maxi,06148301475,upc,POMME TERRE 10LB,Pommes de terre,,10 lb,haute,Format imprimé sur le reçu
+Maxi,06148303300,upc,OIGNONS DM,Oignons,,,moyenne,Sens de « DM » inconnu
+Maxi,06148304150,upc,ORANGES NAVEL DM,Oranges,,,haute,
+Maxi,06856714205,upc,POINTES BOK CHOY,Bok choy,,,haute,
+Maxi,3163,plu,BOK CHOY,Bok choy,,au kg,haute,
+Maxi,4048,plu,LIME,Limes,,à l'unité,haute,PLU standard
+Maxi,4051,plu,MANGUE ROUGE,Mangues,,à l'unité,haute,PLU standard
+Maxi,4053,plu,CITRONS,Citrons,,à l'unité,haute,PLU standard
+Maxi,4066,plu,HARICOTS VERTS,Haricots verts,,au kg,haute,PLU standard
+Maxi,4087,plu,TOMATES ROMA,Tomates,,au kg,haute,PLU standard
+Maxi,4139,plu,MMES GRANNY SMTH,Pommes,,au kg,haute,PLU standard
+Maxi,4610,plu,AIL FRAIS,Ail,,au kg,haute,
+Maxi,4612,plu,RACINE GINGE,Gingembre,,au kg,haute,PLU standard
+Maxi,4771,plu,AVOCATS,Avocats,,à l'unité,haute,PLU standard
+Maxi,4819,plu,MANIOC,Manioc,,au kg,haute,PLU standard
+Maxi,87417800001,upc,COURONNE BROCOLI,Brocoli,,,haute,
+Maxi,89578700019,upc,GEN V BOSTON DUO,Laitue Boston,,paquet de 2,moyenne,
+Maxi,06148301110,upc,SQ TILAPIA ENTR,Tilapia,,,moyenne,
+Maxi,05657311203,upc,GADOUA PAIN BLAN,Pain blanc,Gadoua,,haute,
+Maxi,04175701141,upc,VACHE RIT ORG,Fromage à tartiner,La Vache qui rit,,haute,Même produit que VACH FROM ORIGINAL chez IGA
+Maxi,06148301148,upc,RYL TRIO SSMARIN,Charcuterie (?),Royal (?),,basse,À confirmer
+Maxi,06148301159,upc,ROYAL PEPPERONI,Pepperoni,Royal (?),,moyenne,
+Maxi,2279190,internal,MSTRO CAPICOLLE,Capicollo,,,moyenne,Code interne au magasin
+Maxi,2358920,internal,PC SPL SALAM GEN,Salami de Gênes,PC,,moyenne,Code interne au magasin
+Maxi,62333800004,upc,NOREL CRETONS,Cretons,Norel (?),,moyenne,
+Maxi,77161510908,upc,ST-PAULIN - 170,Fromage St-Paulin,,170 g,moyenne,Format imprimé sur le reçu
+IGA,,,COMP HUILE DE CANOLA,Huile de canola,Compliments,,haute,
+IGA,,,COCA CLASSIQUE,Boisson gazeuse cola,Coca-Cola,,haute,Consigne à part (+DEP PET)
+IGA,,,HELM VRAIE MAYO,Mayonnaise,Hellmann's,,haute,
+IGA,,,HELL MAYO H.OLIVE,Mayonnaise à l'huile d'olive,Hellmann's,,haute,Deux abréviations de Hellmann's (HELM / HELL) sur le même reçu
+IGA,,,COMP OEUFS GROS,Œufs gros,Compliments,,haute,
+IGA,,,QUEB LAIT 3.25% SAC,Lait 3.25 %,Québon,sacs,haute,Prix réglementé
+IGA,,,IOGO DUO DE FRAISES,Yogourt aux fraises,iögo,,moyenne,
+IGA,,,VACH FROM ORIGINAL,Fromage à tartiner,La Vache qui rit,,haute,Classé au rayon VIANDE
+IGA,,,BANANE,Bananes,,au kg,haute,Pas de PLU imprimé
+IGA,,,SDF PAIN PARISIEN PR,Pain parisien,SDF (?),,moyenne,
