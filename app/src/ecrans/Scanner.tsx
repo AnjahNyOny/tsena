@@ -290,16 +290,24 @@ function FormulaireArticle({ gtin, article, inv, householdId, onEnregistrer, onA
 
   const produit = inv.produits.find((p) => p.id === produitId)
 
-  // Produits dont le nom apparaît dans le nom trouvé (« Riz basmati » → Riz).
+  // Produits qui correspondent au nom trouvé : « Riz basmati » → Riz (nom contenu),
+  // « Mayo » → Mayonnaise (début de mot). Les noms contenus passent en premier.
   const devines = useMemo(() => {
     const texte = normaliser(nom)
     if (!texte) return []
+    const mots = texte.split(/[^a-z0-9]+/).filter((m) => m.length >= 4)
     return inv.produits
-      .filter((p) => {
+      .map((p) => {
         const n = normaliser(p.name)
-        return n.length >= 3 && texte.includes(n)
+        if (n.length >= 3 && texte.includes(n)) return { p, rang: 0 }
+        const motsProduit = n.split(/[^a-z0-9]+/)
+        if (mots.some((m) => motsProduit.some((mp) => mp.startsWith(m)))) return { p, rang: 1 }
+        return null
       })
+      .filter((x) => x !== null)
+      .sort((a, b) => a.rang - b.rang)
       .slice(0, 4)
+      .map((x) => x.p)
   }, [inv.produits, nom])
 
   const suggestions = useMemo(() => rechercherProduits(inv.produits, recherche), [inv.produits, recherche])
@@ -373,6 +381,7 @@ function FormulaireArticle({ gtin, article, inv, householdId, onEnregistrer, onA
           </div>
         ) : (
           <>
+            <small className="discret">Choisis le produit pour pouvoir enregistrer.</small>
             {devines.length > 0 && (
               <div className="puces">
                 {devines.map((p) => (

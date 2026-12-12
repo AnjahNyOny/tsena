@@ -822,3 +822,16 @@ span.ligne-nom {
   gap: 0.35rem;
   font-weight: 600;
 }
+
+/* Safari iOS donne aux champs date une largeur propre qui déborde du cadre. */
+input[type='date'] {
+  display: block;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+
+input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
+}
