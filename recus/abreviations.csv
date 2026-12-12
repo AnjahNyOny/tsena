@@ -1,6 +1,6 @@
 enseigne,code,type_code,texte_recu,produit_generique_suppose,marque_supposee,format,confiance,remarque
 Maxi,05150041042,upc,FIVE ROSES,Farine tout usage,Five Roses,,moyenne,Le texte ne donne que la marque
-Maxi,05553611114,upc,THOMP BLANC HAR,Haricots blancs (?),Thompson (?),,basse,À confirmer avec le code-barres
+Maxi,05553611114,upc,THOMP BLANC HAR,Haricots blancs,Thompson (?),,haute,Confirmé par la famille
 Maxi,05590005509,upc,PRIMO ROTINI,Pâtes rotini,Primo,,haute,
 Maxi,05719730610,upc,RICE ROOSTER,Riz,Rooster,,haute,Format inconnu (gros sac à 21 $)
 Maxi,06038304154,upc,PC PAP HYG ULTDX,Papier hygiénique,PC,,haute,Non alimentaire ; seul article taxé
@@ -12,7 +12,7 @@ Maxi,08968617079,upc,INDOMIE NOUILLES,Nouilles instantanées,Indomie,,haute,
 Maxi,19056901160,upc,GRGI POIS TENDR,Petits pois en conserve,Green Giant,,haute,
 Maxi,19056910050,upc,GRGI NIBLETS,Maïs en grains en conserve,Green Giant,,haute,
 Maxi,81013500995,upc,LE GREC VINAIGR.,Vinaigrette grecque,Le Grec (?),,moyenne,
-Maxi,885955670023,ean,BASIL CO COCO,Produit à base de coco (?),Basil Co (?),,basse,À confirmer avec le code-barres
+Maxi,885955670023,ean,BASIL CO COCO,Lait de coco,Basil Co (?),,haute,Confirmé par la famille
 Maxi,899496300231,ean,INDO NOUILL INST,Nouilles instantanées,Indomie,,haute,Autre variante qu'INDOMIE NOUILLES
 Maxi,05587201601,upc,QUEBON LAIT HOMO,Lait 3.25 %,Québon,,haute,Prix réglementé
 Maxi,06038322293,upc,SN OEUFS GROS BL,Œufs gros,Sans nom,,haute,
@@ -41,7 +41,7 @@ Maxi,89578700019,upc,GEN V BOSTON DUO,Laitue Boston,,paquet de 2,moyenne,
 Maxi,06148301110,upc,SQ TILAPIA ENTR,Tilapia,,,moyenne,
 Maxi,05657311203,upc,GADOUA PAIN BLAN,Pain blanc,Gadoua,,haute,
 Maxi,04175701141,upc,VACHE RIT ORG,Fromage à tartiner,La Vache qui rit,,haute,Même produit que VACH FROM ORIGINAL chez IGA
-Maxi,06148301148,upc,RYL TRIO SSMARIN,Charcuterie (?),Royal (?),,basse,À confirmer
+Maxi,06148301148,upc,RYL TRIO SSMARIN,Trio de charcuteries pour sous-marin,Royal (?),,haute,Confirmé par la famille
 Maxi,06148301159,upc,ROYAL PEPPERONI,Pepperoni,Royal (?),,moyenne,
 Maxi,2279190,internal,MSTRO CAPICOLLE,Capicollo,,,moyenne,Code interne au magasin
 Maxi,2358920,internal,PC SPL SALAM GEN,Salami de Gênes,PC,,moyenne,Code interne au magasin
