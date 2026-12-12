@@ -31,6 +31,26 @@ npm run dev                  # http://localhost:5173
 
 Autres commandes : `npm run build` (version de production), `npm run lint`, `npm run icons` (régénère les icônes depuis `public/logo.svg`).
 
+## Mise en ligne
+
+L'app est publiée sur Cloudflare Pages à chaque envoi sur la branche `main` de GitHub.
+
+Réglages du projet Cloudflare Pages :
+
+| Réglage | Valeur |
+| --- | --- |
+| Dossier racine | `app` |
+| Commande de build | `npm run build` |
+| Dossier de sortie | `dist` |
+| Variables d'environnement | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `NODE_VERSION=24` |
+
+Les en-têtes HTTP (cache du service worker, sécurité) sont dans `app/public/_headers`.
+
+## Installer l'app sur un téléphone
+
+- **iPhone** : ouvrir l'adresse de l'app dans **Safari** (pas Chrome), toucher **Partager** puis **Sur l'écran d'accueil**. C'est indispensable pour les notifications.
+- **Android** : ouvrir l'adresse dans **Chrome**, puis menu **⋮** → **Installer l'application** (ou **Ajouter à l'écran d'accueil**).
+
 ## Base de données
 
 ```sh
@@ -40,7 +60,7 @@ npx supabase db push         # applique les nouvelles migrations au projet Supab
 
 ## Prochaines étapes
 
-1. Appliquer le schéma de l'étape 1 au projet Supabase.
-2. Construire les écrans de l'étape 1 (Base) de l'[ordre de développement](docs/architecture.md#ordre-de-développement) : connexion, foyer, inventaire, vérification, liste, mode magasin.
+1. Mettre l'app en ligne sur Cloudflare Pages et l'installer sur les téléphones.
+2. Tâche GitHub Actions qui évite la mise en pause de Supabase ; notification de rappel avant les courses.
 3. Ajouter des reçus Super C, dépanneur, Dollarama et pharmacie lors des prochaines courses.
 4. Tester Gemini sur le jeu de test et prototyper le masquage automatique des données de paiement.
