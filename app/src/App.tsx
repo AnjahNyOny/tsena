@@ -1,11 +1,12 @@
 import type { Session } from '@supabase/supabase-js'
 import { useState } from 'react'
 import { useSession } from './auth/useSession'
-import { BientotDisponible } from './ecrans/BientotDisponible'
 import { Bienvenue } from './ecrans/Bienvenue'
 import { Connexion } from './ecrans/Connexion'
 import { Foyer } from './ecrans/Foyer'
+import { Inventaire } from './ecrans/Inventaire'
 import { Liste } from './ecrans/Liste'
+import { Verification } from './ecrans/Verification'
 import { useFoyers } from './foyer/useFoyers'
 import { isSupabaseConfigured } from './lib/supabase'
 
@@ -67,14 +68,9 @@ function Espace({ session }: { session: Session }) {
     <div className="espace">
       <div className="contenu">
         {onglet === 'liste' && <Liste key={actif.householdId} householdId={actif.householdId} userId={userId} />}
-        {onglet === 'inventaire' && (
-          <BientotDisponible titre="Inventaire" description="Ce qu’il y a à la maison, emplacement par emplacement." />
-        )}
+        {onglet === 'inventaire' && <Inventaire key={actif.householdId} householdId={actif.householdId} />}
         {onglet === 'verifier' && (
-          <BientotDisponible
-            titre="Vérification"
-            description="Le tour rapide du frigo, du congélateur et du garde-manger avant les courses."
-          />
+          <Verification key={actif.householdId} householdId={actif.householdId} onVoirListe={() => setOnglet('liste')} />
         )}
         {onglet === 'foyer' && <Foyer foyer={actif} userId={userId} />}
       </div>

@@ -1,10 +1,9 @@
 import { useCallback, useMemo, useState, type FormEvent } from 'react'
-import { normaliser } from '../lib/texte'
+import { correspondanceExacte, rechercherProduits } from '../lib/recherche'
 import type { Article } from '../liste/operations'
 import { useListe, type Produit, type Stock } from '../liste/useListe'
 
 const ETATS: Record<Stock['stock_state'], string> = { full: 'plein', low: 'bas', out: 'fini' }
-const MAX_SUGGESTIONS = 6
 
 export function Liste({ householdId, userId }: { householdId: string; userId: string }) {
   const { articles, produits, categories, stocks, enLigne, enAttente, message, ajouter, basculer, supprimer, terminerLesCourses } =
@@ -25,17 +24,8 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
   )
 
   // ------------------------------------------------------------ Suggestions
-  const recherche = normaliser(saisie)
-  const suggestions = useMemo(() => {
-    if (!recherche) return []
-    return produits
-      .map((p) => ({ produit: p, nom: normaliser(p.name) }))
-      .filter((p) => p.nom.includes(recherche))
-      .sort((a, b) => Number(!a.nom.startsWith(recherche)) - Number(!b.nom.startsWith(recherche)) || a.nom.localeCompare(b.nom))
-      .slice(0, MAX_SUGGESTIONS)
-      .map((p) => p.produit)
-  }, [produits, recherche])
-  const correspondanceExacte = suggestions.find((p) => normaliser(p.name) === recherche)
+  const suggestions = useMemo(() => rechercherProduits(produits, saisie), [produits, saisie])
+  const exacte = correspondanceExacte(suggestions, saisie)
 
   function choisir(entree: { produit: Produit } | { texte: string }) {
     ajouter(entree)
@@ -45,7 +35,7 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
   function soumettre(event: FormEvent) {
     event.preventDefault()
     if (!saisie.trim()) return
-    choisir(correspondanceExacte ? { produit: correspondanceExacte } : { texte: saisie })
+    choisir(exacte ? { produit: exacte } : { texte: saisie })
   }
 
   function indice(p: Produit) {
@@ -108,7 +98,7 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
                 </button>
               </li>
             ))}
-            {!correspondanceExacte && (
+            {!exacte && (
               <li>
                 <button type="button" onClick={() => choisir({ texte: saisie })}>
                   <span>Ajouter « {saisie.trim()} »</span>
