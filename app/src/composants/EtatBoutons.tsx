@@ -1,4 +1,5 @@
 import type { Etat } from '../inventaire/useInventaire'
+import { Icone } from './Icone'
 
 const ETATS: { valeur: Etat; libelle: string }[] = [
   { valeur: 'full', libelle: 'Plein' },
@@ -39,11 +40,11 @@ export function Compteur({
   return (
     <div className="compteur" role="group" aria-label={`Quantité de ${nom}`}>
       <button type="button" onClick={() => onChange(quantite - 1)} disabled={quantite <= 0} aria-label="Un de moins">
-        −
+        <Icone nom="moins" taille={18} />
       </button>
       <span aria-live="polite">{quantite}</span>
       <button type="button" onClick={() => onChange(quantite + 1)} aria-label="Un de plus">
-        +
+        <Icone nom="plus" taille={18} />
       </button>
     </div>
   )

@@ -12,6 +12,7 @@
     "types": "cd .. && npx supabase gen types --lang=typescript --schema public --remote > app/src/lib/database.types.ts"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",
     "barcode-detector": "^3.2.6",
     "react": "^19.3.1",

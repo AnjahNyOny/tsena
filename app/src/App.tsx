@@ -8,17 +8,18 @@ import { Inventaire } from './ecrans/Inventaire'
 import { Liste } from './ecrans/Liste'
 import { Scanner } from './ecrans/Scanner'
 import { Verification } from './ecrans/Verification'
+import { Icone, type NomIcone } from './composants/Icone'
 import { useFoyers } from './foyer/useFoyers'
 import { isSupabaseConfigured } from './lib/supabase'
 
 type Onglet = 'liste' | 'inventaire' | 'scanner' | 'verifier' | 'foyer'
 
-const ONGLETS: { id: Onglet; libelle: string; icone: string }[] = [
-  { id: 'liste', libelle: 'Liste', icone: '🛒' },
-  { id: 'inventaire', libelle: 'Inventaire', icone: '🏠' },
-  { id: 'scanner', libelle: 'Scanner', icone: '📷' },
-  { id: 'verifier', libelle: 'Vérifier', icone: '✅' },
-  { id: 'foyer', libelle: 'Foyer', icone: '👥' },
+const ONGLETS: { id: Onglet; libelle: string; icone: NomIcone }[] = [
+  { id: 'liste', libelle: 'Liste', icone: 'liste' },
+  { id: 'inventaire', libelle: 'Inventaire', icone: 'maison' },
+  { id: 'scanner', libelle: 'Scanner', icone: 'scanner' },
+  { id: 'verifier', libelle: 'Vérifier', icone: 'verifier' },
+  { id: 'foyer', libelle: 'Foyer', icone: 'foyer' },
 ]
 
 function App() {
@@ -86,7 +87,7 @@ function Espace({ session }: { session: Session }) {
             aria-current={onglet === o.id ? 'page' : undefined}
             onClick={() => setOnglet(o.id)}
           >
-            <span aria-hidden="true">{o.icone}</span>
+            <Icone nom={o.icone} taille={22} />
             {o.libelle}
           </button>
         ))}

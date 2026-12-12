@@ -135,7 +135,7 @@ export function Verification({ householdId, onVoirListe }: { householdId: string
         <h1>Vérification terminée</h1>
         <div className="carte">
           {bilan.ajoutes.length === 0 ? (
-            <p>Rien de nouveau à acheter. 👍</p>
+            <p>Rien de nouveau à acheter.</p>
           ) : (
             <>
               <p>

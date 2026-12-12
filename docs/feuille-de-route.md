@@ -2,7 +2,7 @@
 
 Le suivi d'avancement, mis à jour après chaque fonctionnalité. Le détail de chaque étape est dans [architecture.md](architecture.md#ordre-de-développement), les raisons des choix dans [decisions.md](decisions.md).
 
-**Prochaine étape** : notification de rappel la veille des courses (étape 1). À décider d'abord : jour de courses fixe dans la semaine, ou date saisie à chaque fois.
+**Prochaine étape** : tester la refonte visuelle « Sauge » sur iPhone, puis notification de rappel la veille des courses (étape 1), avec une date de courses saisie à chaque fois.
 
 Légende : ✅ fait · 🔨 en cours · ⏳ attend autre chose · ⬜ à faire
 
@@ -18,7 +18,8 @@ Légende : ✅ fait · 🔨 en cours · ⏳ attend autre chose · ⬜ à faire
 | ✅ | Saisie manuelle (produits du catalogue ou propres au foyer) | |
 | ✅ | Mise en ligne (Cloudflare Workers), installation sur iPhone | Mise à jour vérifiée à chaque retour dans l'app ; version affichée en bas de la page Foyer |
 | ✅ | Tâche GitHub qui empêche la mise en pause de Supabase | Lundi et jeudi |
-| ⬜ | Notification de rappel la veille des courses | Web Push ; sur iPhone, seulement avec l'app installée |
+| 🔨 | Refonte visuelle « Sauge » : style figé dans [design.md](design.md), icônes au trait, police embarquée | À tester sur iPhone |
+| ⬜ | Notification de rappel la veille des courses | Web Push ; sur iPhone, seulement avec l'app installée ; date des courses saisie à chaque fois |
 
 ## Étape 2 — Argent
 

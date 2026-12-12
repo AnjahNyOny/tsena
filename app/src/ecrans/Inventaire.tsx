@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Compteur, EtatBoutons } from '../composants/EtatBoutons'
+import { Icone } from '../composants/Icone'
 import {
   useInventaire,
   type Element,
@@ -143,6 +144,7 @@ export function Inventaire({ householdId }: { householdId: string }) {
         </form>
       ) : (
         <form className="ajout" onSubmit={soumettre} role="search">
+          <Icone nom="plus" taille={18} />
           <input
             type="text"
             enterKeyHint="done"

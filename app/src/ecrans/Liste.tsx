@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState, type FormEvent } from 'react'
 import { correspondanceExacte, rechercherProduits } from '../lib/recherche'
 import type { Article } from '../liste/operations'
+import { Icone } from '../composants/Icone'
 import { useListe, type Produit, type Stock } from '../liste/useListe'
 
 const ETATS: Record<Stock['stock_state'], string> = { full: 'plein', low: 'bas', out: 'fini' }
@@ -79,6 +80,7 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
       )}
 
       <form className="ajout" onSubmit={soumettre} role="search">
+        <Icone nom="plus" taille={18} />
         <input
           type="text"
           enterKeyHint="done"
@@ -142,7 +144,7 @@ export function Liste({ householdId, userId }: { householdId: string; userId: st
                     {a.origin === 'auto' && <span className="etiquette">auto</span>}
                   </button>
                   <button type="button" className="retirer" onClick={() => supprimer(a)} aria-label={`Retirer ${nomArticle(a)}`}>
-                    ×
+                    <Icone nom="fermer" taille={18} />
                   </button>
                 </li>
               )

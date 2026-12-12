@@ -2,6 +2,17 @@
 
 Chaque décision avec sa date et sa raison. Les plus récentes en haut.
 
+## 2026-12-12 — Rappel des courses et refonte visuelle
+
+| Décision | Raison |
+| --- | --- |
+| La date des prochaines courses est saisie à chaque fois (pas de jour fixe) | Le jour des courses varie beaucoup dans la famille |
+| Refonte visuelle faite avant la notification, et style figé dans un document de référence | L'app fait trop banale avec ses emojis ; le style doit être fixé dès maintenant pour éviter une seconde refonte, et l'écran du rappel sera dessiné directement dans le nouveau style |
+| Style sobre et épuré, sans emojis (icônes au trait) | Demande de l'utilisateur |
+| Piste « Sauge » retenue parmi trois (Papier, Graphite, Sauge) ; règles dans `docs/design.md` | Choix de l'utilisateur sur la planche des pistes |
+| Police DM Sans embarquée dans l'app et mise en cache (sous-ensemble latin, 37 Ko) | L'app doit garder son style hors ligne au magasin ; pas de dépendance à Google Fonts |
+| Logo redessiné au trait aux couleurs Sauge | Cohérence avec les icônes ; sur iPhone, la nouvelle icône n'apparaît qu'après avoir réinstallé l'app sur l'écran d'accueil |
+
 ## 2026-12-11 — Feuille de route et scanner
 
 | Décision | Raison |

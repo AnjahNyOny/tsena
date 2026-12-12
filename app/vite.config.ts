@@ -23,6 +23,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // La police est mise en cache avec le reste pour que l'app garde son style hors ligne.
+      workbox: { globPatterns: ['**/*.{js,wasm,css,html,woff2}'] },
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'logo.svg'],
       manifest: {
         name: 'Tsena — épicerie familiale',
@@ -31,8 +33,8 @@ export default defineConfig({
         lang: 'fr-CA',
         start_url: '/',
         display: 'standalone',
-        background_color: '#f6f1e7',
-        theme_color: '#2f7d4f',
+        background_color: '#eef0ea',
+        theme_color: '#eef0ea',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
